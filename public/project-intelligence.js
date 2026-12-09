@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  var MAX_CONTEXT_CHARS = 6200;
+  var MAX_CONTEXT_CHARS = 2600;
   var MAX_RESULTS = 12;
   var MAX_FIELD_CHARS = 1400;
   var stateProvider = null;
