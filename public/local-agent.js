@@ -226,7 +226,7 @@
     var ready = !!(window.NexusLocalAI && window.NexusLocalAI.getEngine && window.NexusLocalAI.getEngine());
     return '<section class="c" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>Agent AI · Pemanggilan alat lokal</h2><span class="chip">' +
       (ready ? 'MODEL SIAP' : 'MODEL BELUM DIMUAT') + '</span></div>' +
-      '<p class="mu">Agent dapat memilih alat terbatas untuk mencari web, mencari konteks proyek lokal, membaca detail proyek dan tugas, membaca file workspace, membaca repository GitHub publik, memeriksa sintaks, dan mengusulkan perubahan file. Model dan proses inferensi tetap lokal.</p>' +
+      '<p class="mu">Agent dapat membaca konteks proyek, membuat proyek dan membaca/menulis usulan beberapa file di Browser Workspace tanpa Termux, membaca repository GitHub publik, serta memakai alat File Workspace lokal bila jembatan Python aktif. Semua perubahan file menunggu persetujuan. Model dan proses inferensi tetap lokal.</p>' +
       (!ready ? '<p class="demo">Muat model GGUF terlebih dahulu di bagian Model Lokal pada halaman ini.</p>' : '') +
       '<form data-f="local-agent-task"><label for="local-agent-task">Perintah untuk NEXUS Agent</label><textarea id="local-agent-task" name="task" rows="3" maxlength="1800" placeholder="Contoh: Baca README.md dari workspace, lalu periksa package.json." ' + (!ready || state.busy ? 'disabled' : '') + ' required></textarea>' +
       '<div class="row" style="margin-top:10px"><button type="submit" ' + (!ready || state.busy ? 'disabled' : '') + '>' + (state.busy ? 'Agent sedang bekerja…' : 'Jalankan Agent') + '</button><button type="button" class="sec" data-a="local-agent-clear" ' + (state.busy ? 'disabled' : '') + '>Bersihkan riwayat</button></div>' +
