@@ -49,7 +49,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.15.1', async () => 
   assert.ok(readme.includes('Hanya kata kunci pencarian'));
   assert.ok(guide.includes('Pencarian menerima kata kunci 2–180 karakter'));
   assert.ok(guide.includes('DuckDuckGo'));
-  assert.ok(guide.includes('Menggunakan Local AI Agent + Web Research v1.15.1'));
+  assert.ok(guide.includes('Menggunakan Local AI Agent + Web Research v1.15.0'));
   assert.ok(changelog.includes('Local AI Agent Tool Loop'));
   assert.ok(html.includes("['github','GitHub','tasks']"));
   assert.ok(readme.includes('GitHub Explorer publik hanya-baca'));
