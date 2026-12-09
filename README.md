@@ -1,6 +1,6 @@
 # NEXUS PERSONAL
 
-**Versi 1.16.0 — Browser Workspace Storage Hardening**
+**Versi 1.17.0 — Atomic Workspace Approvals**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
 
@@ -28,6 +28,7 @@ Saat mencari, kata kunci dikirim ke sumber terkait. Saat membaca, URL publik dik
 - Agent dapat membuat proyek, membaca daftar/isi file, serta mengajukan perubahan hingga 10 file sekaligus.
 - Tidak ada file yang diubah oleh Agent sebelum pemilik meninjau dan menyetujui usulannya.
 - Antrean dibatasi maksimal 8 usulan aktif dan total 8 MB isi sebelum/sesudah; riwayat 12 usulan selesai terbaru disimpan sebagai metadata tanpa salinan isi file.
+- Persetujuan dan pembatalan dilakukan secara atomik dalam transaksi IndexedDB; perubahan yang lebih baru dari tab lain akan membuat usulan lama ditolak, bukan menimpa file.
 - Pratinjau hanya merender HTML/CSS dalam iframe sandbox dengan JavaScript dinonaktifkan; pemeriksaan ini bukan eksekusi aplikasi.
 - Ekspor proyek sebagai ZIP untuk dipindahkan ke komputer. File tetap tersimpan pada browser dan alamat PWA yang sama, bukan di folder Android dan tidak tersinkron otomatis.
 

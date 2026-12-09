@@ -1,4 +1,4 @@
-# Panduan NEXUS PERSONAL 1.16.0
+# Panduan NEXUS PERSONAL 1.17.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional, Browser Project Workspace di IndexedDB, dan File Workspace lokal melalui jembatan Python loopback. Browser Workspace berjalan dari PWA tanpa Termux. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, atau server AI.
 
@@ -26,7 +26,7 @@ Sumber: GDELT untuk berita dalam rentang tiga bulan, Wikipedia ID/EN untuk ensik
 5. Tekan **Perbarui pratinjau** untuk melihat HTML/CSS. JavaScript proyek tidak dijalankan di pratinjau.
 6. Gunakan **Ekspor ZIP** untuk mengunduh seluruh file proyek.
 
-**Batas penting:** maksimal 60 file dan 2 MB per proyek; maksimal 256 KB per file dan 10 file per usulan. Antrean global dibatasi maksimal 8 usulan aktif dan total 8 MB isi sebelum/sesudah. Setelah disetujui atau dibatalkan, isi usulan dihapus dari riwayat; hanya metadata 12 usulan selesai terbaru yang disimpan, usulan selesai yang lebih lama akan dihapus saat workspace dibuka. Path traversal, file tersembunyi/rahasia, dan binary diblokir. Penyimpanan hanya berada di IndexedDB browser pada alamat NEXUS ini; data tidak otomatis tersinkron dan tidak langsung masuk ke folder Android. Simpan backup/ZIP secara berkala.
+**Batas penting:** maksimal 60 file dan 2 MB per proyek; maksimal 256 KB per file dan 10 file per usulan. Antrean global dibatasi maksimal 8 usulan aktif dan total 8 MB isi sebelum/sesudah. Persetujuan dan pembatalan diperiksa dalam transaksi IndexedDB yang sama dengan perubahan status; jika file sudah berubah di tab lain, persetujuan ditolak untuk mencegah penimpaan. Setelah disetujui atau dibatalkan, isi usulan dihapus dari riwayat; hanya metadata 12 usulan selesai terbaru yang disimpan, usulan selesai yang lebih lama akan dihapus saat workspace dibuka. Path traversal, file tersembunyi/rahasia, dan binary diblokir. Penyimpanan hanya berada di IndexedDB browser pada alamat NEXUS ini; data tidak otomatis tersinkron dan tidak langsung masuk ke folder Android. Simpan backup/ZIP secara berkala.
 
 ## Project Intelligence lokal
 

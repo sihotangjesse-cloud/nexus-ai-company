@@ -305,59 +305,128 @@
     notify();
     return proposal;
   }
-  async function applyProposal(proposalId) {
-    var proposal = await getRecord('proposals', proposalId);
+  function buildProposalApplyPlan(proposal, project, currentFiles, now) {
     if (!proposal || proposal.status !== 'pending') fail('Usulan tidak ditemukan atau sudah diproses.');
-    var project = await getProject(proposal.projectId);
-    var current = await listFiles(proposal.projectId);
+    if (!project || project.id !== proposal.projectId) fail('Proyek untuk usulan tidak ditemukan.');
+    if (!Array.isArray(proposal.entries) || !proposal.entries.length || proposal.entries.length > MAX_PROPOSAL_FILES) {
+      fail('Isi usulan tidak valid. Buat usulan baru.');
+    }
+    var current = (Array.isArray(currentFiles) ? currentFiles : []).filter(function (file) {
+      return file && file.projectId === proposal.projectId;
+    });
     var currentMap = new Map(current.map(function (file) { return [file.path, file]; }));
+    var seen = new Set();
     proposal.entries.forEach(function (entry) {
-      var existing = currentMap.get(entry.path);
-      if (entry.action === 'create' && existing) fail('File ' + entry.path + ' sudah dibuat di tab lain. Buat usulan baru.');
-      if (entry.action === 'update' && (!existing || existing.content !== entry.before)) {
-        fail('File ' + entry.path + ' berubah sejak usulan dibuat. Muat ulang dan buat usulan baru.');
+      var path = validatePath(entry && entry.path);
+      var content = validateContent(entry && entry.after);
+      if (seen.has(path)) fail('Path ganda dalam usulan: ' + path);
+      seen.add(path);
+      var existing = currentMap.get(path);
+      if (entry.action === 'create' && existing) {
+        fail('File ' + path + ' sudah dibuat di tab lain. Muat ulang dan buat usulan baru.');
       }
+      if (entry.action === 'update' && (!existing || existing.content !== entry.before)) {
+        fail('File ' + path + ' berubah sejak usulan dibuat. Muat ulang dan buat usulan baru.');
+      }
+      if (entry.action !== 'create' && entry.action !== 'update') fail('Jenis perubahan file pada usulan tidak valid.');
+      currentMap.set(path, { path: path, content: content });
     });
-    var nextMap = new Map(currentMap);
-    proposal.entries.forEach(function (entry) {
-      nextMap.set(entry.path, { path: entry.path, content: entry.after });
-    });
-    if (nextMap.size > MAX_FILES) fail('Batas 60 file per proyek terlampaui.');
+    if (currentMap.size > MAX_FILES) fail('Batas 60 file per proyek terlampaui.');
     var total = 0;
-    nextMap.forEach(function (file) { total += textBytes(file.content).byteLength; });
+    currentMap.forEach(function (file) { total += textBytes(file.content).byteLength; });
     if (total > MAX_PROJECT_BYTES) fail('Batas 2 MB per proyek terlampaui.');
-    var now = Date.now();
-    await withTransaction(['files', 'projects', 'proposals'], 'readwrite', function (tx) {
-      var fileStore = tx.objectStore('files');
-      proposal.entries.forEach(function (entry) {
-        fileStore.put({
+    var appliedAt = Number(now) || Date.now();
+    var appliedProposal = Object.assign({}, proposal, { status: 'applied', appliedAt: appliedAt });
+    return {
+      project: Object.assign({}, project, { updatedAt: appliedAt }),
+      files: proposal.entries.map(function (entry) {
+        return {
           id: fileKey(proposal.projectId, entry.path),
           projectId: proposal.projectId,
           path: entry.path,
           content: entry.after,
           size: textBytes(entry.after).byteLength,
-          updatedAt: now
-        });
-      });
-      project.updatedAt = now;
-      tx.objectStore('projects').put(project);
-      proposal.status = 'applied';
-      proposal.appliedAt = now;
-      tx.objectStore('proposals').put(compactResolvedProposal(proposal));
+          updatedAt: appliedAt
+        };
+      }),
+      proposal: compactResolvedProposal(appliedProposal),
+      result: {
+        projectId: proposal.projectId,
+        files: proposal.entries.map(function (entry) { return entry.path; })
+      }
+    };
+  }
+  function abortIndexedDbTransaction(tx, error) {
+    tx.__nexusError = error instanceof Error ? error : new Error(String(error || 'Transaksi penyimpanan gagal.'));
+    try { tx.abort(); } catch (ignored) { throw tx.__nexusError; }
+  }
+  function applyProposalInTransaction(tx, proposalId, now, setValue) {
+    var proposals = tx.objectStore('proposals');
+    var proposalRequest = proposals.get(String(proposalId));
+    proposalRequest.onsuccess = function () {
+      var proposal = proposalRequest.result || null;
+      if (!proposal || proposal.status !== 'pending') {
+        abortIndexedDbTransaction(tx, new Error('Usulan tidak ditemukan atau sudah diproses.'));
+        return;
+      }
+      var projectReady = false;
+      var filesReady = false;
+      var project = null;
+      var files = [];
+      var projectRequest = tx.objectStore('projects').get(String(proposal.projectId));
+      var filesRequest = tx.objectStore('files').getAll();
+      function commitWhenReady() {
+        if (!projectReady || !filesReady || tx.__nexusError) return;
+        try {
+          var plan = buildProposalApplyPlan(proposal, project, files, now);
+          var fileStore = tx.objectStore('files');
+          plan.files.forEach(function (file) { fileStore.put(file); });
+          tx.objectStore('projects').put(plan.project);
+          proposals.put(plan.proposal);
+          setValue(plan.result);
+        } catch (error) {
+          abortIndexedDbTransaction(tx, error);
+        }
+      }
+      projectRequest.onsuccess = function () {
+        project = projectRequest.result || null;
+        projectReady = true;
+        commitWhenReady();
+      };
+      filesRequest.onsuccess = function () {
+        files = filesRequest.result || [];
+        filesReady = true;
+        commitWhenReady();
+      };
+    };
+  }
+  function cancelProposalInTransaction(tx, proposalId, now, setValue) {
+    var proposals = tx.objectStore('proposals');
+    var request = proposals.get(String(proposalId));
+    request.onsuccess = function () {
+      var proposal = request.result || null;
+      if (!proposal || proposal.status !== 'pending') {
+        abortIndexedDbTransaction(tx, new Error('Usulan tidak ditemukan atau sudah diproses.'));
+        return;
+      }
+      proposal.status = 'cancelled';
+      proposal.cancelledAt = Number(now) || Date.now();
+      proposals.put(compactResolvedProposal(proposal));
+      setValue({ proposalId: proposal.id, status: 'cancelled' });
+    };
+  }
+  async function applyProposal(proposalId) {
+    var result = await withTransaction(['files', 'projects', 'proposals'], 'readwrite', function (tx, setValue) {
+      applyProposalInTransaction(tx, proposalId, Date.now(), setValue);
     });
     await refresh();
-    setStatus(proposal.entries.length + ' file berhasil disimpan setelah persetujuan.', false);
+    setStatus(result.files.length + ' file berhasil disimpan setelah persetujuan.', false);
     notify();
-    return { projectId: proposal.projectId, files: proposal.entries.map(function (entry) { return entry.path; }) };
+    return result;
   }
   async function cancelProposal(proposalId) {
-    var proposal = await getRecord('proposals', proposalId);
-    if (!proposal || proposal.status !== 'pending') fail('Usulan tidak ditemukan atau sudah diproses.');
-    proposal.status = 'cancelled';
-    proposal.cancelledAt = Date.now();
-    var resolvedProposal = compactResolvedProposal(proposal);
-    await withTransaction(['proposals'], 'readwrite', function (tx) {
-      tx.objectStore('proposals').put(resolvedProposal);
+    await withTransaction(['proposals'], 'readwrite', function (tx, setValue) {
+      cancelProposalInTransaction(tx, proposalId, Date.now(), setValue);
     });
     await refresh();
     setStatus('Usulan dibatalkan. File proyek tidak berubah.', false);
@@ -694,6 +763,9 @@
     proposalSizeBytes: proposalSizeBytes,
     validateProposalCapacity: validateProposalCapacity,
     compactResolvedProposal: compactResolvedProposal,
+    buildProposalApplyPlan: buildProposalApplyPlan,
+    applyProposalInTransaction: applyProposalInTransaction,
+    cancelProposalInTransaction: cancelProposalInTransaction,
     limits: Object.freeze({
       maxFiles: MAX_FILES,
       maxFileBytes: MAX_FILE_BYTES,
