@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 await import('../public/browser-workspace.js');
+await import('../public/agent-core.js');
+const agentTools = globalThis.NexusAgentCore.allowedTools;
 const core = globalThis.NexusBrowserWorkspaceCore;
 const source = await readFile(new URL('../public/browser-workspace.js', import.meta.url), 'utf8');
 
@@ -65,4 +67,14 @@ test('workspace limits stay small enough for a personal browser project', () => 
   assert.equal(core.limits.maxFiles, 60);
   assert.equal(core.limits.maxProposalFiles, 10);
   assert.equal(core.limits.maxProjectBytes, 2 * 1024 * 1024);
+});
+
+test('local Agent exposes browser workspace tools for no-Termux project work', () => {
+  for (const name of [
+    'browser_project_list',
+    'browser_project_create',
+    'browser_workspace_list',
+    'browser_workspace_read',
+    'browser_workspace_propose_write'
+  ]) assert.ok(agentTools.includes(name), name + ' must be allowed');
 });
