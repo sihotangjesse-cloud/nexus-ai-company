@@ -30,6 +30,9 @@ test('Agent parser handles fenced JSON and rejects malformed or unknown tool cal
   assert.equal(core.parseModelAction('bukan JSON'), null);
   assert.equal(core.parseModelAction('{"type":"tool","name":"shell_exec","args":{}}').type, 'invalid');
   assert.ok(core.allowedTools.includes('project_search'));
+  assert.ok(core.allowedTools.includes('web_research_search'));
+  assert.ok(core.allowedTools.includes('web_research_read'));
+  assert.ok(core.allowedTools.includes('web_research_saved'));
 });
 
 test('Agent can execute multiple different tools and includes earlier results in the next decision', async () => {

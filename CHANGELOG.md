@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.15.0 — Browser Web Research
+
+- Add a browser-native Web Research workspace that searches open news, encyclopedia, and scholarly metadata sources without Termux, Python, API keys, paid inference, or new dependencies.
+- Combine GDELT news search, Indonesian/English Wikipedia, OpenAlex, and Crossref; normalize and deduplicate results with source links and available dates.
+- Read user-selected public pages through Jina Reader, with URL validation, request timeouts, and bounded text returned to the local Agent.
+- Add local saved references plus Markdown copy/download, and add Agent tools for research search, source reading, and saved reference metadata.
+- Keep a direct DuckDuckGo link for broad manual web search; no anonymous full-web SERP is claimed.
+- Treat all web results as untrusted data and disclose that public provider requests receive the search query or selected source URL.
+
 ## 1.14.0 — Browser Project Workspace
 
 - Add an IndexedDB-backed project workspace that runs in the static PWA without Termux, a Python bridge, an AI API, or a paid service.

@@ -1,8 +1,23 @@
 # NEXUS PERSONAL
 
-**Versi 1.14.0 — Browser Project Workspace & Multi-step AI Agent**
+**Versi 1.15.0 — Browser Web Research & Personal AI Agent**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
+
+## Browser Web Research v1.15.0
+
+Menu **Web Research** tersedia langsung di PWA tanpa Termux atau jembatan Python. Pencarian menggabungkan:
+
+- GDELT untuk artikel berita dalam rentang pencarian tiga bulan.
+- Wikipedia Bahasa Indonesia dan Inggris untuk penjelasan umum.
+- OpenAlex dan Crossref untuk metadata publikasi ilmiah, penulis, tahun, serta DOI bila tersedia.
+- Jina Reader untuk mengambil teks dari URL publik yang dipilih, dengan batas teks agar tidak membebani browser.
+
+Hasil menampilkan sumber, tanggal bila tersedia, cuplikan, dan tautan ke halaman asli. Referensi dapat disimpan di browser ini, disalin sebagai Markdown, atau diunduh sebagai `.md`. Agent memperoleh alat `web_research_search`, `web_research_read`, dan `web_research_saved` sehingga alur riset dapat dijalankan tanpa Termux.
+
+**Batas penting:** ini bukan indeks penuh seluruh internet dan tidak menjanjikan hasil pencarian umum seperti Google. Gunakan tautan DuckDuckGo di halaman Web Research untuk pencarian umum secara manual. GDELT berfokus pada berita dalam rentang tiga bulan; Wikipedia adalah ensiklopedia, bukan sumber akademik primer; OpenAlex/Crossref menyediakan metadata karya ilmiah, bukan jaminan akses teks lengkap. Jina Reader anonim memiliki batas penggunaan; dokumentasinya menyebut batas anonim Reader sekitar 20 permintaan per menit dan pencarian SERP anonim tidak digunakan.
+
+Saat mencari, kata kunci dikirim ke sumber terkait. Saat membaca, URL publik dikirim ke Jina Reader. Jangan masukkan data pribadi, password, token, atau isi proyek rahasia ke kata kunci/URL. Hasil web adalah data tidak tepercaya; periksa tanggal dan sumber asli sebelum memakai kesimpulannya.
 
 ## Browser Project Workspace v1.14.0
 
@@ -54,7 +69,7 @@ Di Chrome Android, buka menu ⋮ lalu pilih **Install app** atau **Add to Home s
 
 Mode PWA mendukung Dashboard, proyek website, Website Studio, tugas, catatan, kalender, laporan, backup, Asisten GGUF lokal, dan GitHub Explorer publik. Shell aplikasi disimpan di cache browser setelah kunjungan pertama; koneksi internet tetap diperlukan untuk GitHub, pencarian web, dan unduhan awal engine WebAssembly dari jsDelivr.
 
-**Batasan PWA:** File Workspace, akses file di folder Android, pemeriksaan sintaks melalui Python/Node, dan alat Agent yang memakai jembatan `/__nexus` tetap memerlukan server lokal melalui Termux. `web_search` Agent juga memakai jembatan Python lokal.
+**Batasan PWA:** File Workspace, akses file di folder Android, pemeriksaan sintaks melalui Python/Node, dan alat Agent yang memakai jembatan `/__nexus` tetap memerlukan server lokal melalui Termux. Web Research di browser dan alat Agent `web_research_*` dapat digunakan tanpa jembatan lokal. Alat pencarian lama `web_search` masih memerlukan jembatan Python.
 
 Data NEXUS disimpan di `localStorage` browser dan tidak disinkronkan ke server. Penyimpanan di alamat GitHub Pages terpisah dari `http://127.0.0.1:4173/`; untuk memindahkan data, ekspor backup dari satu origin lalu impor pada origin lainnya. Situs dan repository bersifat publik, jadi jangan masukkan rahasia atau informasi sensitif.
 
@@ -103,21 +118,21 @@ Fitur ini hanya membuat permintaan HTTPS GET ke `api.github.com` setelah kamu me
 
 GitHub mendokumentasikan batas permintaan REST tanpa autentikasi sebesar 60 permintaan per jam per alamat IP. Jika kuota habis, tunggu hingga jendela batas berakhir. Baca dokumentasi resmi [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) dan [CORS](https://docs.github.com/en/rest/using-the-rest-api/using-cors-and-jsonp-to-make-cross-origin-requests).
 
-## Local AI Agent v1.10.0
+## Local AI Agent + Web Research v1.15.0
 
 Pada halaman **Asisten AI**, bagian **Agent AI · Pemanggilan alat lokal** memungkinkan model GGUF lokal memilih alat untuk:
 
 - Membaca daftar file dan isi file teks dari folder `NEXUS-Workspace` lokal.
 - Membaca daftar folder dan file teks dari repository GitHub publik melalui HTTPS GET tanpa token.
-- Mencari informasi di web melalui alat `web_search` dengan jembatan Python lokal dan DuckDuckGo.
+- Mencari dan membaca sumber terbuka melalui `web_research_search` dan `web_research_read` langsung dari PWA tanpa Termux.
 - Memeriksa sintaks Python, JavaScript, dan JSON tanpa menjalankan kode proyek.
 - Menyiapkan usulan file baru/perubahan di workspace lokal, menampilkan isi sebelum/sesudah, lalu menunggu persetujuan eksplisit sebelum menyimpan.
 
-Pencarian web menerima kata kunci 2–200 karakter dan mengembalikan maksimal lima hasil. Hanya kata kunci pencarian yang dikirim ke DuckDuckGo; percakapan, isi workspace, dan rahasia tidak ikut dikirim. Hasil pencarian adalah data tidak tepercaya, jadi buka dan periksa sumbernya sendiri. Fitur ini memerlukan koneksi internet dan dapat gagal bila layanan atau format halaman mesin pencari berubah.
+Web Research menerima kata kunci 2–180 karakter dan menggabungkan GDELT, Wikipedia ID/EN, OpenAlex, serta Crossref. Hasil berisi metadata dan tautan sumber; membaca halaman memakai Jina Reader. Hanya kata kunci pencarian atau URL sumber yang dipilih yang dikirim ke penyedia terkait. Percakapan, isi workspace, dan rahasia tidak dikirim. Ini bukan pencarian penuh seluruh internet; gunakan tautan DuckDuckGo untuk pencarian umum secara manual. Layanan publik memiliki batas penggunaan dan bisa gagal.
 
-Agent menjalankan paling banyak tiga langkah alat per instruksi. Model lokal harus menghasilkan permintaan alat dalam format JSON; bila format tidak valid, alat tidak dijalankan. Isi file/repository dan hasil web diperlakukan sebagai data tidak tepercaya. Tidak ada penghapusan file, akses repository privat, token GitHub, commit/push, eksekusi program, atau terminal bebas. Pemeriksaan sintaks bukan eksekusi kode.
+Agent menjalankan paling banyak enam langkah alat per instruksi. Model lokal harus menghasilkan permintaan alat dalam format JSON; bila format tidak valid, alat tidak dijalankan. Isi file/repository dan hasil web diperlakukan sebagai data tidak tepercaya. Tidak ada penghapusan file, akses repository privat, token GitHub, commit/push, eksekusi program, atau terminal bebas. Pemeriksaan sintaks bukan eksekusi kode.
 
-Untuk mencoba Agent, jalankan launcher Android, buka menu **Asisten AI**, muat file GGUF terlebih dahulu, lalu gunakan bagian Agent di bawah percakapan. Pembacaan dan perubahan file workspace memerlukan jembatan lokal yang berjalan melalui Termux. Pembacaan GitHub memerlukan internet dan hanya repository publik.
+Untuk mencoba Agent tanpa Termux, buka PWA, muat file GGUF, lalu gunakan bagian Agent di halaman **Asisten AI** dan minta riset topik tertentu. Web Research menggunakan internet dan penyedia publik. File Workspace perangkat tetap memerlukan jembatan lokal; Browser Project Workspace tetap berjalan di browser. Pembacaan GitHub hanya mendukung repository publik.
 
 ## Ruang proyek website
 
