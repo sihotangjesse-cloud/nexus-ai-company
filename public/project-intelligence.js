@@ -8,19 +8,19 @@
 
   function clean(value, max) {
     return String(value == null ? '' : value)
-      .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, '')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
       .trim()
       .slice(0, max || MAX_FIELD_CHARS);
   }
 
   function normalize(value) {
     return clean(value, 5000).normalize('NFKD')
-      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
   }
 
   function tokens(value) {
-    return normalize(value).split(/[^\\p{L}\\p{N}]+/u).filter(function (token) {
+    return normalize(value).split(/[^\p{L}\p{N}]+/u).filter(function (token) {
       return token.length >= 2;
     }).slice(0, 16);
   }
