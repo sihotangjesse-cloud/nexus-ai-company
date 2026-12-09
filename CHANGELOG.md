@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.14.0 — Browser Project Workspace
+
+- Add an IndexedDB-backed project workspace that runs in the static PWA without Termux, a Python bridge, an AI API, or a paid service.
+- Add browser-local Agent tools to list/create projects, list/read source files, and propose up to ten file changes in one approval-gated batch.
+- Store up to 60 text files and 2 MB per project; reject path traversal, hidden/sensitive paths, binary content, and oversized files.
+- Add a sandboxed HTML/CSS preview with restrictive Content Security Policy; project JavaScript is deliberately not executed in the preview.
+- Add a dependency-free ZIP exporter and focused tests for path validation, CRC-32, ZIP records, and preview isolation.
+- Keep the existing local-device workspace unchanged. Browser workspace files stay in this browser origin and are not synchronized or written directly to Android storage.
+
 ## 1.13.0 — Multi-step AI Agent core
 
 - Extract the local Agent orchestration loop into a separately tested core module.

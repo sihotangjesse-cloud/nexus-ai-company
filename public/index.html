@@ -67,7 +67,7 @@ a.card{color:inherit;text-decoration:none;display:block}a.card:hover{border-colo
 pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.5 ui-monospace,Menlo,monospace}
 .stat-card{position:relative;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:112px}.stat-card .stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--ac-soft);color:var(--ac);border:1px solid rgba(101,199,255,.16);flex:none}.stat-card .stat-icon svg{width:20px;height:20px}.stat-card .mu{margin-top:7px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom,0px));background:#16264b;border:1px solid var(--ac);padding:9px 14px;border-radius:12px;display:none;z-index:9;box-shadow:var(--shadow)}
-@media(max-width:800px){.app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:8;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(37px,auto));gap:3px;overflow:visible;padding:6px 7px calc(7px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln-strong);background:rgba(6,13,29,.96);box-shadow:0 -10px 30px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}nav .nav-brand{display:none}nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;white-space:normal;text-align:center;min-height:37px;padding:3px 2px;margin:0;border-radius:9px;font-size:10px;line-height:1.2;font-weight:600}nav a .nav-icon,nav a .nav-icon svg{width:17px;height:17px}main{padding:14px 14px calc(116px + env(safe-area-inset-bottom,0px))}.topbar{gap:8px;padding-bottom:14px;margin-bottom:18px}.topbar-brand{gap:8px}.topbar-brand .brand-mark{width:33px;height:33px}.topbar-brand strong{font-size:11px}.topbar-brand small{font-size:9px}.status-pill{max-width:55%;padding:7px 9px;font-size:9px;gap:7px}.status-pill small{display:none}.status-indicator{width:7px;height:7px}.cd{min-height:54px;padding:4px;font-size:10px}}
+@media(max-width:800px){.app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:8;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(37px,auto));gap:3px;overflow:visible;padding:6px 7px calc(7px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln-strong);background:rgba(6,13,29,.96);box-shadow:0 -10px 30px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}nav .nav-brand{display:none}nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;white-space:normal;text-align:center;min-height:37px;padding:3px 2px;margin:0;border-radius:9px;font-size:10px;line-height:1.2;font-weight:600}nav a .nav-icon,nav a .nav-icon svg{width:17px;height:17px}main{padding:14px 14px calc(154px + env(safe-area-inset-bottom,0px))}.topbar{gap:8px;padding-bottom:14px;margin-bottom:18px}.topbar-brand{gap:8px}.topbar-brand .brand-mark{width:33px;height:33px}.topbar-brand strong{font-size:11px}.topbar-brand small{font-size:9px}.status-pill{max-width:55%;padding:7px 9px;font-size:9px;gap:7px}.status-pill small{display:none}.status-indicator{width:7px;height:7px}.cd{min-height:54px;padding:4px;font-size:10px}}
 @media(max-width:380px){nav a{font-size:9px}.topbar-brand strong{font-size:10px}.status-pill{font-size:8px;padding:6px 7px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{min-height:100px;padding:12px}.stat-card .stat-icon{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
@@ -114,11 +114,25 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.5 ui-monosp
 @media(max-width:900px){.website-studio-grid{grid-template-columns:1fr}.site-preview-frame{height:620px}}
 @media(max-width:560px){.website-studio-fields{grid-template-columns:1fr}.studio-field.wide{grid-column:auto}.site-preview-frame{height:580px}}
 
+
+.browser-project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.browser-project,.browser-file{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.025);color:var(--tx);text-align:left;cursor:pointer}
+.browser-project{flex-direction:column;align-items:flex-start}.browser-project small,.browser-file small{color:var(--mu);font-size:11px}
+.browser-project.active,.browser-file.active{border-color:var(--ac);background:var(--ac-soft);color:var(--ac)}
+.browser-file-list{display:grid;gap:6px;max-height:340px;overflow:auto}.browser-file{font:12px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.browser-workspace-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;margin-top:12px}
+.browser-editor textarea,.browser-workspace-grid textarea{width:100%;font:12px/1.5 ui-monospace,monospace;white-space:pre;tab-size:2}
+.browser-proposal{border:1px solid var(--wn);border-radius:12px;padding:12px;margin:10px 0}
+.browser-proposal details{margin:8px 0}.browser-proposal pre{max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.2);padding:8px;border-radius:8px;font:11px/1.45 ui-monospace,monospace}
+.browser-preview{display:block;width:100%;height:540px;border:1px solid var(--ln-strong);border-radius:12px;background:#fff;margin-top:10px}
+@media(max-width:850px){.browser-workspace-grid{grid-template-columns:1fr}.browser-preview{height:460px}}
+
 </style></head><body>
 <div class="app"><nav id="nav" aria-label="Navigasi utama"></nav><main id="main"></main></div><div id="toast"></div>
 <script src="local-workspace.js"></script>
 <script src="github-reader.js"></script>
 <script src="project-intelligence.js"></script>
+<script src="browser-workspace.js"></script>
 <script src="agent-core.js"></script>
 <script src="local-agent.js"></script>
 <script>
@@ -224,7 +238,7 @@ function parseBackupText(text){
 }
 function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){raw=null}S=normalizeState(raw)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Penyimpanan lokal penuh atau tidak tersedia. Data baru mungkin tidak tersimpan.')}}
-function createBackupPayload(){return {format:BACKUP_FORMAT,version:BACKUP_VERSION,appVersion:'1.13.0',exportedAt:new Date().toISOString(),data:normalizeState(S)}}
+function createBackupPayload(){return {format:BACKUP_FORMAT,version:BACKUP_VERSION,appVersion:'1.14.0',exportedAt:new Date().toISOString(),data:normalizeState(S)}}
 function downloadBackup(){
  const payload=createBackupPayload();
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -631,7 +645,7 @@ else if(AI_STATUS.verified){state='is-ok';title='KONEKSI AI TERUJI';detail='Mode
 else if(AI_STATUS.keyConfigured){state='is-warn';title='API KEY TERPASANG · SIAP DIUJI';detail='Koneksi belum diverifikasi';}
 else if(AI_STATUS.checked){state='is-neutral';title='MODE SETUP';detail=AI_STATUS.message||'Backend atau konfigurasi AI belum tersedia';}
 else{state='is-loading';title='MEMERIKSA SERVER';detail='Menghubungkan ke backend';}
-return `<header class="topbar"><div class="topbar-brand"><span class="brand-mark">${svgIcon('sparkles')}</span><div><strong>NEXUS PERSONAL</strong><small>PERSONAL WORKSPACE · v1.13.0</small></div></div><div class="row"><div class="status-pill ${state}" role="status" aria-live="polite"><span class="status-indicator"></span><span>${title}</span><small>${esc(detail)}</small></div>${AUTH.required&&AUTH.authenticated?'<button type="button" class="sec sm" data-a="logout">Keluar</button>':''}</div></header>`;
+return `<header class="topbar"><div class="topbar-brand"><span class="brand-mark">${svgIcon('sparkles')}</span><div><strong>NEXUS PERSONAL</strong><small>PERSONAL WORKSPACE · v1.14.0</small></div></div><div class="row"><div class="status-pill ${state}" role="status" aria-live="polite"><span class="status-indicator"></span><span>${title}</span><small>${esc(detail)}</small></div>${AUTH.required&&AUTH.authenticated?'<button type="button" class="sec sm" data-a="logout">Keluar</button>':''}</div></header>`;
 }
 function push(key,f,t,demo){(S.chats[key]=S.chats[key]||[]).push({f,t,at:Date.now(),demo:!!demo})}
 function buildHistory(key,message=''){
@@ -683,7 +697,7 @@ save();render()}
 async function talkToEmployee(key,b,history=[]){push(key,'ceo',b);save();render();try{const result=await api('/api/chat',{employeeId:key,message:b,history});markAIVerified(result.model);push(key,key,result.reply||'AI tidak mengembalikan jawaban.');log(S.ceo+' berbicara dengan '+em(key).n+'.');}catch(e){markAIFailed(e);push(key,'system','Belum dapat menerima jawaban AI: '+e.message+' Pastikan backend dan konfigurasi API sudah aktif.');}save();render()}
 let taskFilters={query:'',status:'',employee:'',priority:'',project:'',sort:'newest'};
 let cal={m:'bulan',d:new Date()},rep='harian';
-const nav=[['dashboard','Dashboard','dashboard'],['asisten','Asisten AI','ai'],['workspace','File Workspace','tasks'],['github','GitHub','tasks'],['notes','Catatan & Ide','notes'],['proyek','Proyek','tasks'],['karyawan','Tim Virtual','users'],['chat','Koordinasi','chat'],['kantor','Kantor Virtual','office'],['tugas','Tugas','tasks'],['kalender','Kalender','calendar'],['laporan','Laporan','reports'],['pengaturan','Pengaturan','settings']];
+const nav=[['dashboard','Dashboard','dashboard'],['asisten','Asisten AI','ai'],['workspace','File Workspace','tasks'],['browser-workspace','Browser Workspace','tasks'],['github','GitHub','tasks'],['notes','Catatan & Ide','notes'],['proyek','Proyek','tasks'],['karyawan','Tim Virtual','users'],['chat','Koordinasi','chat'],['kantor','Kantor Virtual','office'],['tugas','Tugas','tasks'],['kalender','Kalender','calendar'],['laporan','Laporan','reports'],['pengaturan','Pengaturan','settings']];
 
 function offlineAssistantReply(key,message){
  const prompt=String(message||'').trim().slice(0,500);
@@ -765,6 +779,7 @@ async function unloadLocalAIModel(){
 const V={
   github(){return window.NexusGithub&&typeof window.NexusGithub.view==='function'?window.NexusGithub.view():'<h1>GitHub Explorer</h1><p class="sub">Modul GitHub belum dimuat. Muat ulang NEXUS.</p>'},
   workspace(){return window.NexusWorkspace&&typeof window.NexusWorkspace.view==='function'?window.NexusWorkspace.view():'<h1>Workspace Lokal</h1><p class="sub">Modul workspace belum dimuat. Muat ulang aplikasi setelah memperbarui file NEXUS.</p>'},
+  'browser-workspace'(){return window.NexusBrowserWorkspace&&typeof window.NexusBrowserWorkspace.view==='function'?window.NexusBrowserWorkspace.view():'<h1>Browser Project Workspace</h1><p class="sub">Modul Browser Workspace belum dimuat. Muat ulang aplikasi.</p>'},
   asisten(){
    const ready=!!LOCAL_AI.engine;
    return '<h1>Asisten AI Generatif</h1><p class="sub">Model bahasa berjalan langsung di browser menggunakan WebAssembly. Konteks proyek, tugas, catatan, dan laporan yang relevan dapat disisipkan dari penyimpanan lokal; prompt tidak dikirim ke AI cloud.</p>'+
@@ -1161,6 +1176,6 @@ if(b.dataset.a==='st'){updateTaskStatus(k,b.value);k.h.push({at:Date.now(),t:'St
 else{updateTaskProgress(k,b.value);k.h.push({at:Date.now(),t:'Progres '+k.pg+'% · Status '+k.st});log('Progres tugas “'+k.t.slice(0,40)+'” menjadi '+k.pg+'%')}save();render()});
 window.NexusLocalAI={getEngine:()=>LOCAL_AI.engine};
 if(window.NexusProjectIntelligence&&typeof window.NexusProjectIntelligence.setStateProvider==='function')window.NexusProjectIntelligence.setStateProvider(()=>S);
-addEventListener('hashchange',render);addEventListener('nexus-workspace-updated',()=>{if((location.hash||'#dashboard')==='#workspace')render()});addEventListener('nexus-github-updated',()=>{if((location.hash||'#dashboard')==='#github')render()});addEventListener('nexus-agent-updated',()=>{if((location.hash||'#dashboard')==='#asisten')render()});load();render();refreshAIStatus();
+addEventListener('hashchange',render);addEventListener('nexus-workspace-updated',()=>{if((location.hash||'#dashboard')==='#workspace')render()});addEventListener('nexus-browser-workspace-updated',()=>{if((location.hash||'#dashboard')==='#browser-workspace')render()});addEventListener('nexus-github-updated',()=>{if((location.hash||'#dashboard')==='#github')render()});addEventListener('nexus-agent-updated',()=>{if((location.hash||'#dashboard')==='#asisten')render()});load();render();refreshAIStatus();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});});}
 </script></body></html>
