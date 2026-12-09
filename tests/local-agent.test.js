@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [html, agent] = await Promise.all([
+const [html, agent, core] = await Promise.all([
   read('../public/index.html'),
-  read('../public/local-agent.js')
+  read('../public/local-agent.js'),
+  read('../public/agent-core.js')
 ]);
 
 test('Local Agent is connected to the assistant page and local GGUF engine', () => {
@@ -16,11 +17,12 @@ test('Local Agent is connected to the assistant page and local GGUF engine', () 
   assert.match(html, /window\.NexusLocalAI=\{getEngine:\(\)=>LOCAL_AI\.engine\}/);
   assert.match(html, /window\.NexusAgent\.run\(f,LOCAL_AI\.engine\)/);
   assert.match(html, /window\.NexusAgent\.view\(\)/);
-  assert.match(agent, /engine\.createChatCompletion\(/);
+  assert.match(core, /engine\.createChatCompletion\(/);
 });
 
 test('Agent exposes bounded tools and delegates a six-step limit to the tested core', () => {
   assert.match(agent, /var MAX_STEPS = 6/);
+  assert.match(core, /var MAX_TOOL_STEPS = 6/);
   for (const name of ['project_search','project_context','workspace_list','workspace_read','workspace_check','github_list','github_read','workspace_propose_write','web_search']) {
     assert.ok(agent.includes("'" + name + "'") || agent.includes('=== "' + name + '"'), 'missing allowlisted tool ' + name);
   }
