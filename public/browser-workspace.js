@@ -72,7 +72,9 @@
     var parts = path.split('/');
     if (parts.some(function (part) {
       var lower = part.toLowerCase();
-      if (!part || part === '.' || part === '..' || BLOCKED_NAMES.has(lower)) return true;
+      if (!part || part === '.' || part === '..' || BLOCKED_NAMES.has(lower) ||
+          /^(?:credentials?|secrets?|tokens?)(?:[._-]|$)/i.test(lower) ||
+          /^(?:id_rsa|id_ed25519|service[-_]?account|private[-_]?key)/i.test(lower)) return true;
       if (part.charAt(0) === '.' && lower !== '.gitignore') return true;
       return false;
     })) fail('Path traversal, file tersembunyi, atau file sensitif diblokir.');
