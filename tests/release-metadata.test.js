@@ -13,7 +13,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.16.0', async () => 
   assert.equal(pkg.version, '1.16.0');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
-  assert.ok(html.includes('PERSONAL WORKSPACE · v1.15.1'));
+  assert.ok(html.includes('PERSONAL WORKSPACE · v1.16.0'));
   assert.ok(html.includes("appVersion:'1.16.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
   assert.ok(changelog.startsWith('# Changelog\n\n## 1.16.0 — Browser Workspace Storage Hardening'));
