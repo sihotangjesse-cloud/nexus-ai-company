@@ -1,6 +1,6 @@
 # NEXUS PERSONAL
 
-**Versi 1.15.0 — Browser Web Research & Personal AI Agent**
+**Versi 1.15.1 — Local Web Reader**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
 
@@ -14,6 +14,8 @@ Menu **Web Research** tersedia langsung di PWA tanpa Termux atau jembatan Python
 - Jina Reader untuk mengambil teks dari URL publik yang dipilih, dengan batas teks agar tidak membebani browser.
 
 Hasil menampilkan sumber, tanggal bila tersedia, cuplikan, dan tautan ke halaman asli. Referensi dapat disimpan di browser ini, disalin sebagai Markdown, atau diunduh sebagai `.md`. Agent memperoleh alat `web_research_search`, `web_research_read`, dan `web_research_saved` sehingga alur riset dapat dijalankan tanpa Termux.
+
+**Membaca artikel tanpa kuota Jina:** buka URL artikel di browser, salin teks yang diperlukan, lalu tempel bersama URL dan judulnya pada bagian **Baca teks secara lokal**. NEXUS memproses teks itu di perangkat tanpa permintaan ke Jina Reader. Teks yang ditempel tidak otomatis diverifikasi terhadap halaman asli; periksa kesesuaian dan tanggal sumber sendiri. Batas konten lokal adalah 12.000 karakter per artikel untuk menjaga penggunaan memori browser.
 
 **Batas penting:** ini bukan indeks penuh seluruh internet dan tidak menjanjikan hasil pencarian umum seperti Google. Gunakan tautan DuckDuckGo di halaman Web Research untuk pencarian umum secara manual. GDELT berfokus pada berita dalam rentang tiga bulan; Wikipedia adalah ensiklopedia, bukan sumber akademik primer; OpenAlex/Crossref menyediakan metadata karya ilmiah, bukan jaminan akses teks lengkap. Jina Reader anonim memiliki batas penggunaan; dokumentasinya menyebut batas anonim Reader sekitar 20 permintaan per menit dan pencarian SERP anonim tidak digunakan.
 

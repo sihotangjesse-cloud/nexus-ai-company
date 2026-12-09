@@ -1,8 +1,8 @@
 {
   "name": "nexus-ai-company",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "private": true,
-  "description": "NEXUS PERSONAL — private workspace with local AI Agent, browser project workspace, and no-key Web Research.",
+  "description": "NEXUS PERSONAL — personal local AI Agent workspace with browser Web Research and a quota-free local article reader.",
   "type": "module",
   "scripts": {
     "start": "node server.js",

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'nexus-personal-shell-v1.15.0';
+const CACHE_NAME = 'nexus-personal-shell-v1.15.1';
 const APP_SCOPE = new URL(self.registration.scope);
 const SHELL_FILES = ['', 'index.html', 'manifest.webmanifest', 'local-workspace.js', 'github-reader.js', 'project-intelligence.js', 'browser-workspace.js', 'web-research.js', 'agent-core.js', 'local-agent.js', 'icons/nexus-icon.svg'];
 

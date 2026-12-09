@@ -260,6 +260,35 @@
     }
     return { query: query, scope: selected, results: results, warnings: warnings };
   }
+  function readManualText(args) {
+    args = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
+    var target = validatePublicUrl(args.url);
+    var rawText = String(args.content || '').replace(/\r\n?/g, '\n');
+    var content = rawText.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (!content) throw new Error('Tempel teks artikel terlebih dahulu. Teks tidak dikirim ke layanan eksternal.');
+    var title = stripMarkup(String(args.title || '').trim()).slice(0, 240);
+    return {
+      title: title || new URL(target).hostname,
+      url: target,
+      content: content.slice(0, MAX_PAGE_CHARS),
+      truncated: content.length > MAX_PAGE_CHARS,
+      provider: 'Teks lokal · tanpa permintaan Jina',
+      source: 'Teks yang ditempel pengguna',
+      fetched_at: new Date().toISOString()
+    };
+  }
+  async function readManualFromForm(form) {
+    var data = new FormData(form);
+    try {
+      state.reading = readManualText({ url: data.get('url'), title: data.get('title'), content: data.get('content') });
+      state.reading.source = 'Teks yang ditempel pengguna';
+      state.reading.date = '';
+      setStatus('Teks diproses secara lokal. Tidak ada permintaan ke Jina Reader.', false);
+    } catch (error) {
+      setStatus(String(error && error.message || error), true);
+    }
+    notify();
+  }
   async function readPublicPage(value) {
     var target = validatePublicUrl(value);
     var readerUrl = 'https://r.jina.ai/' + target;
@@ -427,6 +456,15 @@
       (state.warnings.length ? '<div class="demo"><b>Sebagian sumber tidak merespons:</b><ul>' + state.warnings.map(function (warning) { return '<li>' + esc(warning) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="row" style="margin-top:8px"><a href="https://duckduckgo.com/?q=' + encodeURIComponent(state.query || '') + '" target="_blank" rel="noopener noreferrer">Cari web umum di DuckDuckGo</a></div></section>' +
       '<section style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>Hasil pencarian</h2><span class="chip">' + state.results.length + ' hasil</span></div>' + resultView() + '</section>' +
+      '<section class="c" style="margin-top:14px"><h2>Baca teks secara lokal</h2>' +
+      '<p class="mu">Buka artikel di browser, salin teksnya, lalu tempel di sini. Cara ini tidak mengirim permintaan ke Jina Reader dan tidak memakai kuota pembaca otomatis.</p>' +
+      '<form data-f="web-research-manual-read"><label for="web-research-manual-url">URL sumber asli</label>' +
+      '<input id="web-research-manual-url" name="url" type="url" maxlength="2000" placeholder="https://contoh.com/artikel" required>' +
+      '<label for="web-research-manual-title">Judul (opsional)</label>' +
+      '<input id="web-research-manual-title" name="title" maxlength="240" placeholder="Judul artikel">' +
+      '<label for="web-research-manual-content">Teks artikel yang disalin</label>' +
+      '<textarea id="web-research-manual-content" name="content" rows="7" maxlength="' + MAX_PAGE_CHARS + '" placeholder="Tempel teks artikel di sini…" required></textarea>' +
+      '<div class="row" style="margin-top:8px"><button type="submit">Baca secara lokal</button></div></form></section>' +
       readingView() +
       '<section class="c" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>Referensi tersimpan</h2><span class="chip">' + state.saved.length + '/' + MAX_SAVED + '</span></div>' +
       '<div class="row" style="margin:8px 0 12px"><button type="button" class="sec" data-a="web-research-copy" ' + (!state.saved.length ? 'disabled' : '') + '>Salin daftar Markdown</button>' +
@@ -514,7 +552,7 @@
       };
     }
     if (name === 'web_research_read') {
-      var read = await readPublicPage(args.url);
+      var read = String(args.content || '').trim() ? readManualText(args) : await readPublicPage(args.url);
       state.reading = read;
       notify();
       return {
@@ -538,11 +576,12 @@
   if (typeof document !== 'undefined') {
     document.addEventListener('submit', function (event) {
       var form = event.target;
-      if (!form || !form.dataset || form.dataset.f !== 'web-research-search') return;
+      if (!form || !form.dataset || !['web-research-search', 'web-research-manual-read'].includes(form.dataset.f)) return;
       event.preventDefault();
       event.stopPropagation();
       if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-      searchFromForm(form).catch(function (error) {
+      var action = form.dataset.f === 'web-research-search' ? searchFromForm(form) : readManualFromForm(form);
+      action.catch(function (error) {
         setStatus(String(error && error.message || error), true);
       });
     }, true);
@@ -561,6 +600,7 @@
   root.NexusWebResearchCore = Object.freeze({
     validateQuery: validateQuery,
     validatePublicUrl: validatePublicUrl,
+    readManualText: readManualText,
     stripMarkup: stripMarkup,
     mapGdelt: mapGdelt,
     mapWikipedia: mapWikipedia,

@@ -118,3 +118,34 @@ test('Agent saved-reference tool returns local citation metadata without network
     globalThis.fetch = originalFetch;
   }
 });
+
+test('Manual article reading processes pasted text without any network request', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('Manual reading must not make a network request.'); };
+  try {
+    const result = await research.runTool('web_research_read', {
+      url: 'https://example.org/manual-article',
+      title: 'Artikel ditempel',
+      content: 'Paragraf pertama artikel.\\n\\nParagraf kedua dengan informasi penting.'
+    });
+    assert.equal(result.provider, 'Teks lokal · tanpa permintaan Jina');
+    assert.equal(result.title, 'Artikel ditempel');
+    assert.equal(result.content, 'Paragraf pertama artikel.\\n\\nParagraf kedua dengan informasi penting.');
+    assert.equal(result.url, 'https://example.org/manual-article');
+    assert.equal(result.truncated, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('Manual article reading rejects empty text and unsafe source URLs', () => {
+  assert.throws(() => core.readManualText({ url: 'https://example.org/article', content: '  ' }), /Tempel teks artikel/);
+  assert.throws(() => core.readManualText({ url: 'http://127.0.0.1/private', content: 'Private content' }), /Alamat IP langsung ditolak/);
+});
+
+test('Web Research view offers a local paste route that does not require Jina Reader', () => {
+  const markup = research.view();
+  assert.match(markup, /web-research-manual-read/);
+  assert.match(markup, /Baca secara lokal/);
+  assert.match(markup, /tidak mengirim permintaan ke Jina Reader/);
+});
