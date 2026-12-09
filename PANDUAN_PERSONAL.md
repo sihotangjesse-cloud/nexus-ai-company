@@ -1,4 +1,4 @@
-# Panduan NEXUS PERSONAL 1.9.0
+# Panduan NEXUS PERSONAL 1.10.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional dan File Workspace lokal. Inferensi AI berjalan di browser; File Workspace hanya mengelola file teks dalam folder khusus melalui jembatan Python loopback. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, hosting, atau server AI.
 
@@ -68,7 +68,7 @@ Tekan **Lepas model** setelah selesai untuk meminta engine membebaskan memori. J
 
 Model kecil dapat membuat kesalahan, menjawab terlalu singkat, atau tidak memahami instruksi panjang. Periksa kembali informasi, hitungan, dan kode yang dihasilkannya. Gunakan untuk draf dan latihan, bukan sebagai sumber tunggal untuk keputusan penting.
 
-Model AI lokal masih hanya menghasilkan teks; ia belum mencari internet, mengakses GitHub, membaca file, atau memanggil File Workspace secara otomatis. Pengelolaan file dilakukan manual melalui menu File Workspace dengan persetujuan tersendiri. Riwayat percakapan disimpan pada localStorage browser. Jangan menulis password atau data pribadi yang sensitif.
+Chat generatif GGUF menghasilkan teks secara lokal di browser. Bagian Local AI Agent dapat meminta alat terbatas untuk mencari web, membaca workspace lokal, membaca repository GitHub publik, memeriksa sintaks, dan menyiapkan usulan perubahan file. Kemampuan alat bergantung pada format JSON yang dihasilkan model; model kecil kadang tidak mengeluarkan format yang valid sehingga alat tidak berjalan. Riwayat percakapan disimpan pada localStorage browser. Jangan menulis password atau data pribadi yang sensitif.
 
 Prompt keselamatan di aplikasi membantu mengarahkan model, tetapi bukan jaminan bahwa model kecil akan selalu menolak setiap permintaan yang tidak aman.
 
@@ -111,27 +111,28 @@ Backend lama tetap berada di repo tetapi tidak digunakan oleh UI pribadi. Jangan
 
 Fitur ini hanya membaca repository publik. Ia tidak meminta token GitHub dan tidak dapat mengedit repository, membuat branch, commit, atau push. Setiap permintaan mengirim nama repository, branch, dan path yang kamu minta langsung ke `api.github.com`; percakapan AI dan file lokal tidak dikirim. File maksimal 512 KB dan hanya teks UTF-8.
 
-GitHub membatasi akses REST tanpa autentikasi hingga 60 permintaan per jam per alamat IP. Bila batas tercapai, tunggu sampai reset. Belum ada pencarian web umum, akses repository privat, atau pemanggilan alat oleh model AI.
+GitHub membatasi akses REST tanpa autentikasi hingga 60 permintaan per jam per alamat IP. Bila batas tercapai, tunggu sampai reset. Agent juga memiliki pencarian web umum melalui jembatan lokal dan DuckDuckGo; pencarian mengirim kata kunci saja, bukan percakapan atau file workspace. Repository privat dan penulisan remote tetap tidak tersedia.
 
 
-## 12. Menggunakan Local AI Agent v1.9.0
+## 12. Menggunakan Local AI Agent v1.10.0
 
 1. Jalankan server lokal menggunakan launcher Android di Termux seperti pada Bagian 1.
 2. Buka menu **Asisten AI**.
 3. Pilih file model GGUF dan tekan **Muat model lokal**. Tunggu hingga status Model Siap.
 4. Gulir ke bagian **Agent AI · Pemanggilan alat lokal**.
-5. Berikan satu instruksi yang jelas. Contoh: `Baca README.md pada workspace lokal, lihat daftar file, lalu periksa sintaks package.json.`
-6. Agent dapat memilih hingga tiga langkah alat: daftar/baca file workspace, daftar/baca file repository publik, periksa sintaks, atau siapkan usulan perubahan file.
+5. Berikan satu instruksi yang jelas. Contoh: `Cari informasi tentang perkembangan AI lokal, tampilkan lima hasil, lalu rangkum dengan menyebutkan sumber.`
+6. Agent dapat memilih hingga tiga langkah alat: daftar/baca file workspace, daftar/baca file repository publik, mencari web, memeriksa sintaks, atau menyiapkan usulan perubahan file.
 7. Periksa bagian **Langkah yang dijalankan** untuk melihat alat dan hasil yang dikembalikan.
 8. Untuk perubahan file, periksa isi sebelum/sesudah. File tidak berubah sampai kamu menekan **Setujui & simpan** dan mengonfirmasi dialog. Kamu juga dapat membatalkan usulan.
 
-### Batas Agent v1.9.0
+### Batas Agent v1.10.0
 
-- Model GGUF kecil dapat salah memahami tugas atau menghasilkan format JSON alat yang tidak valid. Bila itu terjadi, tidak ada alat yang dijalankan; coba instruksi lebih pendek.
+- Model GGUF kecil dapat salah memahami tugas atau menghasilkan format JSON alat yang tidak valid. Bila itu terjadi, alat tidak dijalankan; coba instruksi lebih pendek dan spesifik.
+- Pencarian web menerima kata kunci 2–200 karakter dan mengembalikan maksimal lima hasil. Hanya kata kunci pencarian yang dikirim ke DuckDuckGo; prompt lengkap, isi workspace, dan rahasia tidak dikirim.
+- Hasil pencarian web dan isi repository adalah data tidak tepercaya. Periksa sumber sebelum menggunakan informasinya.
+- Pencarian web memerlukan internet dan bergantung pada format halaman DuckDuckGo; layanan dapat membatasi atau mengubah respons sehingga pencarian kadang gagal.
 - Workspace lokal tersedia ketika launcher Python berjalan di perangkat yang sama. File harus berada di folder `NEXUS-Workspace`.
-- GitHub hanya mendukung repository publik, GET/read-only, tanpa token. Permintaan mengirim nama repository, branch, dan path ke `api.github.com`; GitHub membatasi akses tanpa autentikasi.
-- Perubahan Agent hanya ke folder workspace lokal. Tidak ada edit remote GitHub, branch, commit, atau push.
-- Pemeriksaan sintaks Python/JavaScript/JSON tidak menjalankan program. Eksekusi kode aplikasi, shell command bebas, dan terminal belum tersedia.
-- Pencarian web umum belum tersedia di Agent. GitHub Explorer bukan mesin pencari web.
+- GitHub hanya mendukung repository publik, GET/read-only, tanpa token. Tidak ada akses repo privat, edit remote, branch, commit, atau push.
+- Pemeriksaan sintaks Python/JavaScript/JSON tidak menjalankan program. Eksekusi kode aplikasi dan shell command bebas belum tersedia.
 - Agent memiliki batas maksimum tiga pemanggilan alat per instruksi dan tidak mengizinkan penghapusan file.
 - Jangan masukkan password, token, API key, atau data rahasia ke prompt maupun file workspace.
