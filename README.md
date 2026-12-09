@@ -1,8 +1,8 @@
 # NEXUS PERSONAL
 
-**Versi 1.9.0 — Local AI Agent dengan pemanggilan alat terbatas**
+**Versi 1.10.0 — Local AI Agent dengan pencarian web terbatas**
 
-NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, laporan, menggunakan asisten generatif kecil di browser melalui WebAssembly, membaca repository GitHub publik, serta menjalankan alur Agent AI lokal dengan alat terbatas.
+NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas, termasuk pencarian web umum.
 
 ## Aturan operasi pribadi
 
@@ -67,18 +67,21 @@ Fitur ini hanya membuat permintaan HTTPS GET ke `api.github.com` setelah kamu me
 
 GitHub mendokumentasikan batas permintaan REST tanpa autentikasi sebesar 60 permintaan per jam per alamat IP. Jika kuota habis, tunggu hingga jendela batas berakhir. Baca dokumentasi resmi [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) dan [CORS](https://docs.github.com/en/rest/using-the-rest-api/using-cors-and-jsonp-to-make-cross-origin-requests).
 
-## Local AI Agent v1.9.0
+## Local AI Agent v1.10.0
 
 Pada halaman **Asisten AI**, bagian **Agent AI · Pemanggilan alat lokal** memungkinkan model GGUF lokal memilih alat untuk:
 
 - Membaca daftar file dan isi file teks dari folder `NEXUS-Workspace` lokal.
 - Membaca daftar folder dan file teks dari repository GitHub publik melalui HTTPS GET tanpa token.
+- Mencari informasi di web melalui alat `web_search` dengan jembatan Python lokal dan DuckDuckGo.
 - Memeriksa sintaks Python, JavaScript, dan JSON tanpa menjalankan kode proyek.
 - Menyiapkan usulan file baru/perubahan di workspace lokal, menampilkan isi sebelum/sesudah, lalu menunggu persetujuan eksplisit sebelum menyimpan.
 
-Agent menjalankan paling banyak tiga langkah alat per instruksi. Model lokal menghasilkan permintaan alat dalam format JSON; bila format tidak valid, alat tidak dijalankan. Isi file/repository diperlakukan sebagai data tidak tepercaya. Tidak ada penghapusan file, akses repository privat, token GitHub, commit/push, pencarian web umum, atau eksekusi program. Pemeriksaan sintaks bukan eksekusi kode.
+Pencarian web menerima kata kunci 2–200 karakter dan mengembalikan maksimal lima hasil. Hanya kata kunci pencarian yang dikirim ke DuckDuckGo; percakapan, isi workspace, dan rahasia tidak ikut dikirim. Hasil pencarian adalah data tidak tepercaya, jadi buka dan periksa sumbernya sendiri. Fitur ini memerlukan koneksi internet dan dapat gagal bila layanan atau format halaman mesin pencari berubah.
 
-Untuk mencoba Agent, jalankan launcher Android, buka menu **Asisten AI**, muat file GGUF terlebih dahulu, lalu gunakan bagian Agent di bawah percakapan. Pembacaan file workspace memerlukan jembatan lokal yang berjalan melalui Termux. Pembacaan GitHub memerlukan koneksi internet dan hanya repository publik.
+Agent menjalankan paling banyak tiga langkah alat per instruksi. Model lokal harus menghasilkan permintaan alat dalam format JSON; bila format tidak valid, alat tidak dijalankan. Isi file/repository dan hasil web diperlakukan sebagai data tidak tepercaya. Tidak ada penghapusan file, akses repository privat, token GitHub, commit/push, eksekusi program, atau terminal bebas. Pemeriksaan sintaks bukan eksekusi kode.
+
+Untuk mencoba Agent, jalankan launcher Android, buka menu **Asisten AI**, muat file GGUF terlebih dahulu, lalu gunakan bagian Agent di bawah percakapan. Pembacaan dan perubahan file workspace memerlukan jembatan lokal yang berjalan melalui Termux. Pembacaan GitHub memerlukan internet dan hanya repository publik.
 
 ## Ruang proyek website
 

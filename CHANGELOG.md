@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 — Free Web Search for Local Agent
+
+- Add an optional `web_search` tool to the local GGUF Agent through the loopback Python bridge.
+- Send only the bounded search query to DuckDuckGo; do not send workspace files, chat history, or secrets.
+- Return at most five HTTPS search results and treat their content as untrusted input.
+- Keep local inference, approval-first workspace writes, public GitHub read-only access, and the no-paid-services operating model.
+- Align package, lockfile, UI, backup metadata, documentation, and release tests to v1.10.0.
+
 ## 1.9.0 — Local AI Agent Tool Loop
 
 - Add a constrained tool-calling loop powered by the user-selected local GGUF model.
