@@ -1,6 +1,17 @@
-# Panduan NEXUS PERSONAL 1.13.0
+# Panduan NEXUS PERSONAL 1.14.0
 
-NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional dan File Workspace lokal. Inferensi AI berjalan di browser; File Workspace hanya mengelola file teks dalam folder khusus melalui jembatan Python loopback. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, hosting, atau server AI.
+NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional, Browser Project Workspace di IndexedDB, dan File Workspace lokal melalui jembatan Python loopback. Browser Workspace berjalan dari PWA tanpa Termux. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, atau server AI.
+
+## Browser Project Workspace v1.14.0
+
+1. Buka menu **Browser Workspace** untuk membuat proyek baru.
+2. Beri nama proyek. Buat file seperti `index.html`, `styles.css`, dan `app.js`, atau pilih file yang ada untuk mengajukan perubahan.
+3. Agent dapat membuat/membaca proyek browser dan mengusulkan perubahan beberapa file sekaligus. Untuk usulan Agent, buka halaman ini untuk membandingkan isi sebelum/sesudah.
+4. Tekan **Setujui seluruh perubahan** hanya setelah kamu meninjau semua file. Tombol Batalkan membatalkan usulan tanpa mengubah file.
+5. Tekan **Perbarui pratinjau** untuk melihat HTML/CSS. JavaScript proyek tidak dijalankan di pratinjau.
+6. Gunakan **Ekspor ZIP** untuk mengunduh seluruh file proyek.
+
+**Batas penting:** maksimal 60 file dan 2 MB per proyek; maksimal 256 KB per file dan 10 file per usulan. Path traversal, file tersembunyi/rahasia, dan binary diblokir. Penyimpanan hanya berada di IndexedDB browser pada alamat NEXUS ini; data tidak otomatis tersinkron dan tidak langsung masuk ke folder Android. Simpan backup/ZIP secara berkala.
 
 ## Project Intelligence lokal
 
