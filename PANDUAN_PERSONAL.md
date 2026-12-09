@@ -1,21 +1,36 @@
-# Panduan NEXUS PERSONAL 1.10.0
+# Panduan NEXUS PERSONAL 1.11.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional dan File Workspace lokal. Inferensi AI berjalan di browser; File Workspace hanya mengelola file teks dalam folder khusus melalui jembatan Python loopback. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, hosting, atau server AI.
 
-## 1. Menjalankan NEXUS di Android
+## 1. Menjalankan NEXUS di Android tanpa Termux (PWA)
 
-Agar pemuat WebAssembly dapat menggunakan modul browser, buka NEXUS melalui alamat localhost, bukan dengan membuka file HTML langsung.
+Setelah GitHub Pages diaktifkan di Settings → Pages → Build and deployment → Source: **GitHub Actions**, dan workflow Deploy NEXUS PWA berhasil, buka https://sihotangjesse-cloud.github.io/nexus-ai-company/ melalui Chrome Android.
+
+1. Buka alamat PWA di atas.
+2. Tunggu pemuatan pertama selesai saat internet tersedia.
+3. Buka menu Chrome ⋮ lalu pilih **Install app** atau **Add to Home screen**.
+4. Jalankan NEXUS dari ikon layar utama.
+
+Mode ini tidak membutuhkan Termux, Python, Node.js, API key, atau server lokal untuk Dashboard, proyek website, Website Studio, tugas, catatan, kalender, laporan, backup, Asisten GGUF lokal, dan GitHub Explorer publik. Service worker menyimpan shell statis aplikasi agar dapat dibuka lagi setelah kunjungan pertama.
+
+Koneksi internet tetap diperlukan untuk GitHub, pencarian web, dan mengunduh engine WebAssembly/WASM Wllama dari jsDelivr pada penggunaan awal. Isi prompt dan inferensi GGUF tetap berlangsung di browser.
+
+PWA tidak menyediakan File Workspace, akses langsung ke folder Android, pemeriksaan sintaks melalui jembatan Python/Node, atau alat Agent yang membutuhkan endpoint lokal `/__nexus`. Pencarian web Agent juga membutuhkan jembatan Python. Untuk fitur tersebut gunakan cara lokal di bawah.
+
+Data browser GitHub Pages terpisah dari data pada `http://127.0.0.1:4173/`. Ekspor backup dari satu origin lalu impor pada origin lain untuk memindahkan data. Situs GitHub Pages dan repository bersifat publik; jangan masukkan rahasia atau data sensitif.
+
+## 1A. Menjalankan NEXUS secara lokal di Android (opsional)
 
 1. Unduh ZIP repo dan ekstrak ke folder penyimpanan Android.
 2. Buka Termux. Jika Python belum ada, jalankan `pkg install python`.
-3. Masuk ke folder hasil ekstrak repo. Nama folder bergantung pada lokasi dan nama ZIP yang kamu ekstrak.
+3. Masuk ke folder hasil ekstrak repo. Nama folder bergantung pada lokasi dan nama ZIP.
 4. Jalankan `bash scripts/start-nexus-android.sh`.
 5. Biarkan Termux tetap berjalan.
 6. Buka Chrome pada ponsel yang sama, lalu ketik `http://127.0.0.1:4173/`.
 
 Server Python menyajikan aplikasi dan jembatan File Workspace, dan hanya mendengarkan `127.0.0.1`. Server tersebut bukan server AI dan tidak dapat diakses melalui jaringan Wi-Fi oleh perangkat lain. Jangan ubah alamat bind ke `0.0.0.0`.
 
-Untuk penggunaan biasa tanpa asisten AI, kamu tetap dapat membuka `public/index.html` secara langsung. Namun, pemuatan modul WebAssembly eksternal dari halaman `file://` dapat diblokir oleh browser; gunakan langkah localhost di atas untuk menu Asisten AI.
+Untuk penyimpanan bersama, jalankan `termux-setup-storage` satu kali dan izinkan akses file Android. Jika izin tidak diberikan, workspace berada di ruang privat Termux.
 
 ## 2. File Workspace lokal pada Android
 

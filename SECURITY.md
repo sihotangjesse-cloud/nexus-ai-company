@@ -35,3 +35,10 @@ Do not publish passwords, API keys, session secrets, personal data, or exploit d
 The optional GitHub Explorer sends a direct HTTPS GET request to `api.github.com` only after the user submits a repository, branch, or folder request. It accepts public repositories only and does not add an Authorization header, store a token, read browser chat history, or upload local workspace contents. It cannot write repository contents, create branches, commit, or push. File previews are limited to 512 KB and decoded as UTF-8 text.
 
 Unauthenticated GitHub REST requests are subject to GitHub's documented 60-request-per-hour primary limit per originating IP address. The app displays the remaining allowance when the response exposes it. Do not add personal access tokens to the frontend. See the official [rate limit guidance](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) and [CORS guidance](https://docs.github.com/en/rest/using-the-rest-api/using-cors-and-jsonp-to-make-cross-origin-requests).
+
+
+## Optional public GitHub Pages PWA
+
+The static PWA can be published from this public repository using GitHub Pages. The site and application source are public and are not an authenticated private service. GitHub Pages records visitor IP addresses for security purposes (see the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)). NEXUS does not upload browser `localStorage` data, prompts, chat history, selected GGUF model files, or local workspace files to Pages. Local browser data remains unencrypted and isolated to the browser origin; it is not synchronized. Do not enter secrets or sensitive personal information.
+
+The PWA service worker caches only the same-origin static application shell. It does not cache `/__nexus/` workspace API responses or cross-origin requests. The PWA does not provide the Python loopback bridge, access to Android folders, or local syntax-check tools. Those capabilities remain available only when the local launcher is running on the same device.

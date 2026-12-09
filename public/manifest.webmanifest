@@ -1,0 +1,19 @@
+{
+  "name": "NEXUS PERSONAL",
+  "short_name": "NEXUS",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081126",
+  "theme_color": "#081126",
+  "description": "Ruang kerja AI pribadi. Data disimpan di browser perangkat ini.",
+  "icons": [
+    {
+      "src": "icons/nexus-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

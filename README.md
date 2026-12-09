@@ -1,6 +1,6 @@
 # NEXUS PERSONAL
 
-**Versi 1.10.0 — Local AI Agent dengan pencarian web terbatas**
+**Versi 1.11.0 — Android PWA melalui GitHub Pages**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas, termasuk pencarian web umum.
 
@@ -23,7 +23,22 @@ Backend lama tetap ada di repositori untuk riwayat/pengujian, tetapi antarmuka p
 3. Klik dua kali **Buka-NEXUS-Personal.bat** untuk memakai ruang kerja biasa.
 4. Laptop dengan RAM 2 GB tidak direkomendasikan untuk menjalankan model bahasa lokal. Gunakan Dashboard, Proyek, Website Studio, Catatan, dan fitur kerja tanpa memuat model.
 
-### Android
+### Android tanpa Termux (PWA — cara termudah)
+
+Setelah GitHub Pages diaktifkan untuk repository ini (Settings → Pages → Build and deployment → Source: **GitHub Actions**) dan workflow **Deploy NEXUS PWA** berhasil, buka:
+
+https://sihotangjesse-cloud.github.io/nexus-ai-company/
+
+Di Chrome Android, buka menu ⋮ lalu pilih **Install app** atau **Add to Home screen** (nama menu dapat berbeda). NEXUS tidak memerlukan Termux, Python, Node.js, API key, atau server lokal untuk fitur browser.
+
+Mode PWA mendukung Dashboard, proyek website, Website Studio, tugas, catatan, kalender, laporan, backup, Asisten GGUF lokal, dan GitHub Explorer publik. Shell aplikasi disimpan di cache browser setelah kunjungan pertama; koneksi internet tetap diperlukan untuk GitHub, pencarian web, dan unduhan awal engine WebAssembly dari jsDelivr.
+
+**Batasan PWA:** File Workspace, akses file di folder Android, pemeriksaan sintaks melalui Python/Node, dan alat Agent yang memakai jembatan `/__nexus` tetap memerlukan server lokal melalui Termux. `web_search` Agent juga memakai jembatan Python lokal.
+
+Data NEXUS disimpan di `localStorage` browser dan tidak disinkronkan ke server. Penyimpanan di alamat GitHub Pages terpisah dari `http://127.0.0.1:4173/`; untuk memindahkan data, ekspor backup dari satu origin lalu impor pada origin lainnya. Situs dan repository bersifat publik, jadi jangan masukkan rahasia atau informasi sensitif.
+
+### Android lokal dengan Termux (opsional — untuk File Workspace)
+
 1. Ekstrak ZIP repo ke folder perangkat.
 2. Siapkan Termux dan Python. Di Termux jalankan `pkg install python` satu kali.
 3. Masuk ke folder repo yang sudah diekstrak.
@@ -31,7 +46,7 @@ Backend lama tetap ada di repositori untuk riwayat/pengujian, tetapi antarmuka p
 5. Buka `http://127.0.0.1:4173/` di Chrome pada perangkat yang sama.
 6. Server hanya terikat ke `127.0.0.1`; jangan ubah alamat bind menjadi `0.0.0.0`.
 
-Launcher Android menjalankan aplikasi dan jembatan File Workspace pada alamat loopback yang sama. Untuk melihat serta menyimpan file di penyimpanan bersama Android, jalankan `termux-setup-storage` satu kali dan izinkan akses. Menu File Workspace tidak tersedia saat halaman dibuka langsung dengan `file://`. Untuk memuat modul AI WebAssembly, tetap gunakan alamat localhost.
+Launcher lokal menjalankan aplikasi dan jembatan File Workspace pada alamat loopback yang sama. Untuk penyimpanan bersama Android, jalankan `termux-setup-storage` satu kali dan izinkan akses.
 
 ## Asisten AI generatif lokal
 
