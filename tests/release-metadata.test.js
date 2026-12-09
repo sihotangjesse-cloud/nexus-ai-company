@@ -20,8 +20,8 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.14.0', async () => 
   assert.ok(readme.includes('Versi 1.14.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
   assert.ok(readme.includes('Project Intelligence lokal v1.12.0'));
-  assert.ok(readme.includes('AI Agent Core v1.14.0'));
-  assert.ok(guide.includes('AI Agent Core v1.14.0'));
+  assert.ok(readme.includes('AI Agent Core v1.13.0'));
+  assert.ok(guide.includes('AI Agent Core v1.13.0'));
   assert.ok(guide.includes('Project Intelligence lokal'));
   assert.ok(changelog.includes('Local Project Intelligence foundation'));
   assert.ok(guide.includes('Panduan NEXUS PERSONAL 1.14.0'));
