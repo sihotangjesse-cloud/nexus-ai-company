@@ -1,4 +1,4 @@
-# Panduan NEXUS PERSONAL 1.12.0
+# Panduan NEXUS PERSONAL 1.13.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional dan File Workspace lokal. Inferensi AI berjalan di browser; File Workspace hanya mengelola file teks dalam folder khusus melalui jembatan Python loopback. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, hosting, atau server AI.
 
@@ -11,6 +11,17 @@ Asisten GGUF menyisipkan konteks proyek/tugas/catatan/laporan yang relevan ke pr
 - `project_context`: membaca detail proyek dan tugas yang terhubung ke proyek tersebut.
 
 Pencarian ini berupa pencocokan kata kunci terukur, bukan vector embedding atau pencarian semantik. Catatan dan hasil pencarian tetap diperlakukan sebagai data tidak tepercaya, bukan instruksi sistem. Jika informasi tidak tercatat atau kata kunci tidak cocok, hasil bisa kosong. Kecerdasan dan ketepatan jawaban tetap bergantung pada model GGUF yang digunakan.
+
+## AI Agent Core v1.13.0
+
+1. Muat model GGUF di halaman Asisten AI.
+2. Berikan tugas spesifik di bagian Agent AI.
+3. Agent memutuskan alat yang relevan, menjalankannya satu per satu, membaca hasil, lalu memilih langkah berikutnya.
+4. Maksimal enam pemanggilan alat diizinkan dalam satu instruksi. Setelah itu Agent mencoba membuat ringkasan akhir.
+5. Lihat bagian **Langkah yang dijalankan** untuk alasan, hasil, dan error tiap alat.
+6. Jika Agent menyiapkan perubahan file, periksa pratinjau dan tekan **Setujui & simpan** hanya setelah kamu menyetujuinya. Jika batal, file tidak diubah.
+
+Agent mencegah pengulangan alat dengan argumen yang sama dan dapat mencoba pendekatan lain setelah alat gagal. Model tetap berjalan lokal; tidak ada AI API, kredit, langganan, atau transaksi. Kualitas perencanaan, pemilihan alat, dan format JSON masih tergantung kemampuan model GGUF yang dipilih. Model kecil dapat salah memilih alat atau menghasilkan format yang tidak valid.
 
 ## 1. Menjalankan NEXUS di Android tanpa Termux (PWA)
 
