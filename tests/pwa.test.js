@@ -38,6 +38,7 @@ test('Service worker caches only the same-origin shell and skips workspace API r
   assert.match(worker, /request\.mode === 'navigate'/);
   assert.match(worker, /SHELL_FILES/);
   assert.ok(worker.includes("'project-intelligence.js'"));
+  assert.ok(worker.includes("'agent-core.js'"));
   assert.doesNotMatch(worker, /https?:\/\//);
 });
 
