@@ -1,8 +1,8 @@
 'use strict';
 
-const CACHE_NAME = 'nexus-personal-shell-v1.13.0';
+const CACHE_NAME = 'nexus-personal-shell-v1.14.0';
 const APP_SCOPE = new URL(self.registration.scope);
-const SHELL_FILES = ['', 'index.html', 'manifest.webmanifest', 'local-workspace.js', 'github-reader.js', 'project-intelligence.js', 'agent-core.js', 'local-agent.js', 'icons/nexus-icon.svg'];
+const SHELL_FILES = ['', 'index.html', 'manifest.webmanifest', 'local-workspace.js', 'github-reader.js', 'project-intelligence.js', 'browser-workspace.js', 'agent-core.js', 'local-agent.js', 'icons/nexus-icon.svg'];
 
 function scopedUrl(path) { return new URL(path, APP_SCOPE).href; }
 
