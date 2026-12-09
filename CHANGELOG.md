@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0 — Multi-step AI Agent core
+
+- Extract the local Agent orchestration loop into a separately tested core module.
+- Raise the bounded tool-call budget from three to six and allow one final synthesis decision after tool execution.
+- Improve balanced JSON parsing for model responses, including code-fenced JSON and braces inside quoted text.
+- Prevent duplicate tool calls with identical arguments, feed tool errors back into the next decision, and stop immediately when a file proposal requires owner approval.
+- Cache the Agent core in the PWA shell and add automated unit/integration checks. No new paid API, cloud inference, GitHub write permission, or arbitrary code execution is introduced.
+
 ## 1.12.0 — Local Project Intelligence foundation
 
 - Add local retrieval across projects, tasks, notes, reports, and agenda entries using data already stored in this browser.

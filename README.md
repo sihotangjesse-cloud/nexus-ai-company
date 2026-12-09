@@ -1,6 +1,6 @@
 # NEXUS PERSONAL
 
-**Versi 1.12.0 — Local Project Intelligence**
+**Versi 1.13.0 — Multi-step AI Agent**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
 
@@ -9,6 +9,12 @@ NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola 
 NEXUS kini memiliki modul pencarian konteks lokal untuk proyek, tugas, catatan, laporan, dan agenda yang sudah tersimpan pada browser ini. Asisten GGUF dapat menerima ringkasan proyek/tugas/catatan/laporan yang relevan dengan pertanyaan; Agent juga memperoleh alat `project_search` dan `project_context`.
 
 Pencarian versi ini menggunakan pencocokan kata kunci lokal yang dibatasi ukuran hasilnya, bukan vector database atau embedding semantik. Data tidak disinkronkan dan tetap berada di localStorage perangkat/origin ini. Isi catatan dan laporan diperlakukan sebagai data, bukan instruksi sistem. Fitur ini membantu mengingat konteks kerja, tetapi kualitas jawaban tetap dibatasi oleh kemampuan model lokal yang dimuat.
+
+## AI Agent Core v1.13.0
+
+Agent lokal kini memakai mesin orkestrasi terpisah dan teruji. Satu instruksi dapat menjalankan maksimal enam pemanggilan alat, lalu mendapat satu keputusan tambahan untuk sintesis akhir. Agent memasukkan hasil alat sebelumnya ke keputusan berikutnya, dapat memilih jalur alternatif setelah error, dan mencegah pemanggilan identik berulang.
+
+Daftar alat tetap dibatasi: pencarian konteks proyek lokal, pembacaan file workspace melalui jembatan lokal, pemeriksaan sintaks yang tersedia di jembatan, pembacaan repository GitHub publik, pencarian web melalui jembatan Python, serta usulan perubahan file. Usulan file berhenti menunggu persetujuan pemilik sebelum disimpan. Belum ada eksekusi kode aplikasi, commit/push GitHub, repository privat, atau akses shell bebas.
 
 ## Aturan operasi pribadi
 

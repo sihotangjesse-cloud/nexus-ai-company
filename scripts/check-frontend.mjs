@@ -6,6 +6,7 @@ const workspace = await readFile(new URL('../public/local-workspace.js', import.
 const github = await readFile(new URL('../public/github-reader.js', import.meta.url), 'utf8');
 const agent = await readFile(new URL('../public/local-agent.js', import.meta.url), 'utf8');
 const intelligence = await readFile(new URL('../public/project-intelligence.js', import.meta.url), 'utf8');
+const agentCore = await readFile(new URL('../public/agent-core.js', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) {
   throw new Error(`Expected exactly one inline script block, found ${scripts.length}.`);
@@ -15,6 +16,7 @@ new Script(workspace, { filename: 'public/local-workspace.js' });
 new Script(github, { filename: 'public/github-reader.js' });
 new Script(agent, { filename: 'public/local-agent.js' });
 new Script(intelligence, { filename: 'public/project-intelligence.js' });
+new Script(agentCore, { filename: 'public/agent-core.js' });
 if (!html.includes('<script src="local-workspace.js"></script>')) {
   throw new Error('The local workspace UI script is not linked from index.html.');
 }
@@ -24,7 +26,10 @@ if (!html.includes('<script src="github-reader.js"></script>')) {
 if (!html.includes('<script src="local-agent.js"></script>')) {
   throw new Error('The local Agent JavaScript is not linked from index.html.');
 }
+if (!html.includes('<script src="agent-core.js"></script>')) {
+  throw new Error('The Agent core script is not linked from index.html.');
+}
 if (!html.includes('<script src="project-intelligence.js"></script>')) {
   throw new Error('The project intelligence script is not linked from index.html.');
 }
-console.log('Frontend inline, workspace, GitHub Explorer, Project Intelligence, and local Agent JavaScript syntax: OK');
+console.log('Frontend inline, workspace, GitHub Explorer, Project Intelligence, Agent core, and local Agent JavaScript syntax: OK');
