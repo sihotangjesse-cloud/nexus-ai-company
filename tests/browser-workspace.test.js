@@ -339,7 +339,6 @@ test('workspace approval code no longer performs stale pre-transaction reads', (
   const cancelEnd = source.indexOf('async function refresh()', applyEnd);
   const applyCode = source.slice(applyStart, applyEnd);
   const cancelCode = source.slice(applyEnd, cancelEnd);
-  assert.match(applyCode, /withTransaction\\(\\['files', 'projects', 'proposals'\\], 'readwrite'/);
   assert.ok(applyCode.includes("withTransaction(['files', 'projects', 'proposals'], 'readwrite'"));
   assert.ok(applyCode.includes('applyProposalInTransaction(tx,'));
   assert.doesNotMatch(applyCode, /getRecord\(|getProject\(|listFiles\(/);
