@@ -16,7 +16,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.17.0', async () => 
   assert.ok(html.includes('PERSONAL WORKSPACE · v1.17.0'));
   assert.ok(html.includes("appVersion:'1.17.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
-  assert.ok(changelog.startsWith('# Changelog\n\n## 1.17.0 — Browser Workspace Storage Hardening'));
+  assert.ok(changelog.startsWith('# Changelog\n\n## 1.17.0 — Atomic Workspace Approvals'));
   assert.ok(readme.includes('Versi 1.17.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
   assert.ok(readme.includes('Project Intelligence lokal v1.12.0'));

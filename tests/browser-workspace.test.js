@@ -340,9 +340,10 @@ test('workspace approval code no longer performs stale pre-transaction reads', (
   const applyCode = source.slice(applyStart, applyEnd);
   const cancelCode = source.slice(applyEnd, cancelEnd);
   assert.match(applyCode, /withTransaction\\(\\['files', 'projects', 'proposals'\\], 'readwrite'/);
-  assert.match(applyCode, /applyProposalInTransaction\\(tx,/);
-  assert.doesNotMatch(applyCode, /getRecord\\(|getProject\\(|listFiles\\(/);
-  assert.match(cancelCode, /withTransaction\\(\\['proposals'\\], 'readwrite'/);
-  assert.match(cancelCode, /cancelProposalInTransaction\\(tx,/);
-  assert.doesNotMatch(cancelCode, /getRecord\\(/);
+  assert.ok(applyCode.includes("withTransaction(['files', 'projects', 'proposals'], 'readwrite'"));
+  assert.ok(applyCode.includes('applyProposalInTransaction(tx,'));
+  assert.doesNotMatch(applyCode, /getRecord\(|getProject\(|listFiles\(/);
+  assert.ok(cancelCode.includes("withTransaction(['proposals'], 'readwrite'"));
+  assert.ok(cancelCode.includes('cancelProposalInTransaction(tx,'));
+  assert.doesNotMatch(cancelCode, /getRecord\(/);
 });
