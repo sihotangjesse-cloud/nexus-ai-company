@@ -78,3 +78,57 @@ test('local Agent exposes browser workspace tools for no-Termux project work', (
     'browser_workspace_propose_write'
   ]) assert.ok(agentTools.includes(name), name + ' must be allowed');
 });
+
+test('proposal queue enforces a global count limit before writing', () => {
+  const pending = Array.from({ length: core.limits.maxPendingProposals }, (_, index) => ({
+    id: 'p-' + index,
+    status: 'pending',
+    entries: [{ path: 'index.html', before: '', after: 'ok' }]
+  }));
+  assert.throws(
+    () => core.validateProposalCapacity(pending, { entries: [{ path: 'next.html', before: '', after: 'ok' }] }),
+    /Maksimal 8 usulan aktif/
+  );
+  assert.equal(core.validateProposalCapacity(pending.slice(0, -1), { entries: [] }).pendingCount, 7);
+});
+
+test('proposal queue counts UTF-8 bytes and enforces its total retained-content budget', () => {
+  const multibyte = { entries: [{ path: 'é', before: '你', after: 'a' }] };
+  assert.equal(core.proposalSizeBytes(multibyte), 6);
+  const nearLimit = {
+    status: 'pending',
+    entries: [{ path: 'index.html', before: '', after: 'x'.repeat(core.limits.maxPendingProposalBytes) }]
+  };
+  assert.throws(
+    () => core.validateProposalCapacity([nearLimit], { entries: [{ path: 'next.html', before: '', after: 'x' }] }),
+    /melebihi batas 8 MB/
+  );
+});
+
+test('resolved proposals retain compact metadata without duplicate file contents', () => {
+  const compact = core.compactResolvedProposal({
+    id: 'proposal-1',
+    projectId: 'project-1',
+    createdAt: 100,
+    appliedAt: 200,
+    status: 'applied',
+    entries: [
+      { path: 'index.html', before: 'private old content', after: 'new content' },
+      { path: 'src/app.js', before: '', after: 'console.log(1)' }
+    ]
+  });
+  assert.equal(compact.status, 'applied');
+  assert.equal(compact.entryCount, 2);
+  assert.deepEqual(compact.paths, ['index.html', 'src/app.js']);
+  assert.equal(compact.appliedAt, 200);
+  assert.equal(Object.hasOwn(compact, 'entries'), false);
+  assert.equal(JSON.stringify(compact).includes('private old content'), false);
+});
+
+test('workspace exposes bounded active proposal storage and compact history', () => {
+  assert.equal(core.limits.maxPendingProposals, 8);
+  assert.equal(core.limits.maxPendingProposalBytes, 8 * 1024 * 1024);
+  assert.equal(core.limits.maxResolvedProposalHistory, 12);
+  assert.match(source, /request\.onsuccess = function \(\) \{/);
+  assert.match(source, /store\.delete\(item\.id\)/);
+});

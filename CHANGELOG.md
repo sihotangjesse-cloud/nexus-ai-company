@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0 — Browser Workspace Storage Hardening
+
+- Bound the pending proposal queue to eight items and 8 MiB of combined UTF-8 before/after content, enforced inside one IndexedDB read/write transaction to prevent concurrent tabs from bypassing the limit.
+- Compact applied/cancelled proposals so their old and proposed file contents are not retained as duplicate history.
+- Keep only the twelve most recent resolved proposal records and prune older resolved records during workspace refresh; pending proposals are preserved.
+- Add regression tests for UTF-8 byte accounting, queue limits, atomic capacity checks, and compact resolved records.
+- Preserve local-only storage, explicit file approval, existing project limits, and the no-paid-service/no-API-key model.
+
 ## 1.15.1 — Local Web Reader
 
 - Add a local pasted-text reader so articles can be reviewed without calling Jina Reader or consuming its provider request quota.

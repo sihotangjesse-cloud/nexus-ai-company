@@ -7,6 +7,9 @@
   var MAX_FILE_BYTES = 256 * 1024;
   var MAX_PROJECT_BYTES = 2 * 1024 * 1024;
   var MAX_PROPOSAL_FILES = 10;
+  var MAX_PENDING_PROPOSALS = 8;
+  var MAX_PENDING_PROPOSAL_BYTES = 8 * 1024 * 1024;
+  var MAX_RESOLVED_PROPOSALS = 12;
   var TEXT_EXTENSIONS = new Set([
     'html', 'htm', 'css', 'js', 'mjs', 'cjs', 'ts', 'tsx', 'jsx',
     'json', 'md', 'txt', 'svg', 'xml', 'yml', 'yaml', 'webmanifest',
@@ -176,6 +179,59 @@
     }).sort(function (a, b) { return Number(b.createdAt) - Number(a.createdAt); });
   }
   function fileKey(projectId, path) { return String(projectId) + '::' + String(path); }
+  function proposalSizeBytes(proposal) {
+    var entries = Array.isArray(proposal && proposal.entries) ? proposal.entries : [];
+    return entries.reduce(function (total, entry) {
+      return total + textBytes(entry.path).byteLength +
+        textBytes(entry.before || '').byteLength + textBytes(entry.after || '').byteLength;
+    }, 0);
+  }
+  function validateProposalCapacity(existingProposals, incomingProposal) {
+    var pending = (Array.isArray(existingProposals) ? existingProposals : []).filter(function (item) {
+      return item && item.status === 'pending';
+    });
+    if (pending.length >= MAX_PENDING_PROPOSALS) {
+      fail('Maksimal ' + MAX_PENDING_PROPOSALS + ' usulan aktif dapat menunggu persetujuan. Setujui atau batalkan usulan lama terlebih dahulu.');
+    }
+    var usedBytes = pending.reduce(function (total, item) {
+      return total + proposalSizeBytes(item);
+    }, 0);
+    var incomingBytes = proposalSizeBytes(incomingProposal);
+    if (usedBytes + incomingBytes > MAX_PENDING_PROPOSAL_BYTES) {
+      fail('Total isi usulan aktif melebihi batas 8 MB. Setujui atau batalkan usulan lama terlebih dahulu.');
+    }
+    return { pendingCount: pending.length, pendingBytes: usedBytes, incomingBytes: incomingBytes };
+  }
+  function compactResolvedProposal(proposal) {
+    var entries = Array.isArray(proposal && proposal.entries) ? proposal.entries : [];
+    var compact = {
+      id: String(proposal && proposal.id || ''),
+      projectId: String(proposal && proposal.projectId || ''),
+      createdAt: Number(proposal && proposal.createdAt) || 0,
+      status: proposal && proposal.status === 'applied' ? 'applied' : 'cancelled',
+      entryCount: entries.length,
+      paths: entries.slice(0, MAX_PROPOSAL_FILES).map(function (entry) {
+        return String(entry && entry.path || '').slice(0, 180);
+      })
+    };
+    if (Number.isFinite(Number(proposal && proposal.appliedAt))) compact.appliedAt = Number(proposal.appliedAt);
+    if (Number.isFinite(Number(proposal && proposal.cancelledAt))) compact.cancelledAt = Number(proposal.cancelledAt);
+    return compact;
+  }
+  async function compactProposalHistory() {
+    var all = await readAll('proposals');
+    var resolved = all.filter(function (item) { return item && item.status !== 'pending'; })
+      .sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+    var keep = resolved.slice(0, MAX_RESOLVED_PROPOSALS);
+    var remove = resolved.slice(MAX_RESOLVED_PROPOSALS);
+    var compact = keep.filter(function (item) { return Array.isArray(item.entries); });
+    if (!compact.length && !remove.length) return;
+    await withTransaction(['proposals'], 'readwrite', function (tx) {
+      var store = tx.objectStore('proposals');
+      compact.forEach(function (item) { store.put(compactResolvedProposal(item)); });
+      remove.forEach(function (item) { store.delete(item.id); });
+    });
+  }
   async function createProject(name) {
     var project = {
       id: makeId('project'),
@@ -232,7 +288,17 @@
       entries: entries
     };
     await withTransaction(['proposals'], 'readwrite', function (tx) {
-      tx.objectStore('proposals').add(proposal);
+      var store = tx.objectStore('proposals');
+      var request = store.getAll();
+      request.onsuccess = function () {
+        try {
+          validateProposalCapacity(request.result || [], proposal);
+          store.add(proposal);
+        } catch (error) {
+          tx.__nexusError = error;
+          tx.abort();
+        }
+      };
     });
     await refresh();
     setStatus(entries.length + ' file siap ditinjau. Belum ada file yang diubah.', false);
@@ -277,7 +343,7 @@
       tx.objectStore('projects').put(project);
       proposal.status = 'applied';
       proposal.appliedAt = now;
-      tx.objectStore('proposals').put(proposal);
+      tx.objectStore('proposals').put(compactResolvedProposal(proposal));
     });
     await refresh();
     setStatus(proposal.entries.length + ' file berhasil disimpan setelah persetujuan.', false);
@@ -289,8 +355,9 @@
     if (!proposal || proposal.status !== 'pending') fail('Usulan tidak ditemukan atau sudah diproses.');
     proposal.status = 'cancelled';
     proposal.cancelledAt = Date.now();
+    var resolvedProposal = compactResolvedProposal(proposal);
     await withTransaction(['proposals'], 'readwrite', function (tx) {
-      tx.objectStore('proposals').put(proposal);
+      tx.objectStore('proposals').put(resolvedProposal);
     });
     await refresh();
     setStatus('Usulan dibatalkan. File proyek tidak berubah.', false);
@@ -299,6 +366,7 @@
   async function refresh() {
     state.loading = true;
     try {
+      await compactProposalHistory().catch(function () {});
       state.projects = await listProjects();
       if (!state.projects.some(function (project) { return project.id === state.activeProjectId; })) {
         state.activeProjectId = state.projects[0] ? state.projects[0].id : '';
@@ -498,7 +566,7 @@
           '<section><h3>Editor file</h3>' + editorView() + '</section></div></section>' +
           '<section class="c" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h2>Usulan Agent & editor</h2><span class="chip">' +
           state.proposals.length + ' MENUNGGU</span></div><p class="mu">Tinjau semua file sebelum menyetujui. Penerapan satu usulan dilakukan dalam satu transaksi penyimpanan.</p>' +
-          proposalView() + '</section>' +
+          '<p class="mu">Antrean dibatasi maksimal 8 usulan aktif dan total 8 MB. Riwayat 12 usulan selesai terbaru disimpan tanpa isi file.</p>' + proposalView() + '</section>' +
           '<section class="c" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h2>Pratinjau HTML</h2><button type="button" class="sec" data-a="browser-ws-preview">Perbarui pratinjau</button></div>' +
           '<p class="mu">Pratinjau hanya merender HTML dan CSS. JavaScript proyek sengaja tidak dijalankan di iframe pratinjau.</p>' +
           '<iframe class="browser-preview" title="Pratinjau proyek web" sandbox="" referrerpolicy="no-referrer" srcdoc="' +
@@ -623,11 +691,17 @@
     previewDocument: previewDocument,
     createZip: createZip,
     crc32: crc32,
+    proposalSizeBytes: proposalSizeBytes,
+    validateProposalCapacity: validateProposalCapacity,
+    compactResolvedProposal: compactResolvedProposal,
     limits: Object.freeze({
       maxFiles: MAX_FILES,
       maxFileBytes: MAX_FILE_BYTES,
       maxProjectBytes: MAX_PROJECT_BYTES,
-      maxProposalFiles: MAX_PROPOSAL_FILES
+      maxProposalFiles: MAX_PROPOSAL_FILES,
+      maxPendingProposals: MAX_PENDING_PROPOSALS,
+      maxPendingProposalBytes: MAX_PENDING_PROPOSAL_BYTES,
+      maxResolvedProposalHistory: MAX_RESOLVED_PROPOSALS
     })
   });
   root.NexusBrowserWorkspaceCore = core;
