@@ -70,7 +70,7 @@ test('Web Research search tool combines source adapters and returns linkable res
     } else if (url.includes('api.openalex.org')) {
       payload = { results: [{ doi: 'https://doi.org/10.1000/openalex', title: 'Research A', publication_year: 2026 }] };
     } else if (url.includes('api.crossref.org')) {
-      payload = { message: { items: [{ DOI: '10.1000/crossref', title: ['Research B'], URL: 'https://doi.org/10.1000/crossref', published: { 'date-parts': [[2025]] } }] } } };
+      payload = { message: { items: [{ DOI: '10.1000/crossref', title: ['Research B'], URL: 'https://doi.org/10.1000/crossref', published: { 'date-parts': [[2025]] } }] } };
     } else {
       throw new Error('Unexpected URL: ' + url);
     }
