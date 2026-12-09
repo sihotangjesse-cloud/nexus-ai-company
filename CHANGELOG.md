@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 — Android PWA without Termux
+
+- Add an installable Progressive Web App shell with a web app manifest, icon, and scoped service worker.
+- Add a GitHub Pages workflow publishing only the static `public/` application; no AI API, access token, paid hosting, or cloud inference is introduced.
+- Document the no-Termux Android path and distinguish browser-local features from Python loopback workspace tools.
+- Cache only the same-origin application shell; do not cache workspace API responses or third-party requests.
+- Preserve the Termux launcher for local File Workspace and local Agent tools.
+
 ## 1.10.0 — Free Web Search for Local Agent
 
 - Add an optional `web_search` tool to the local GGUF Agent through the loopback Python bridge.

@@ -4,22 +4,27 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('NEXUS PERSONAL release metadata is synchronized for v1.10.0', async () => {
+test('NEXUS PERSONAL release metadata is synchronized for v1.11.0', async () => {
   const [packageText, lockText, html, changelog, readme, guide] = await Promise.all([
     read('../package.json'), read('../package-lock.json'), read('../public/index.html'),
     read('../CHANGELOG.md'), read('../README.md'), read('../PANDUAN_PERSONAL.md')
   ]);
   const pkg = JSON.parse(packageText), lock = JSON.parse(lockText);
-  assert.equal(pkg.version, '1.10.0');
+  assert.equal(pkg.version, '1.11.0');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
-  assert.ok(html.includes('PERSONAL WORKSPACE · v1.10.0'));
-  assert.ok(html.includes("appVersion:'1.10.0'"));
+  assert.ok(html.includes('PERSONAL WORKSPACE · v1.11.0'));
+  assert.ok(html.includes("appVersion:'1.11.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
-  assert.ok(changelog.startsWith('# Changelog\n\n## 1.10.0 — Free Web Search for Local Agent'));
-  assert.ok(readme.includes('Versi 1.10.0'));
+  assert.ok(changelog.startsWith('# Changelog\n\n## 1.11.0 — Android PWA without Termux'));
+  assert.ok(readme.includes('Versi 1.11.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
-  assert.ok(guide.includes('Panduan NEXUS PERSONAL 1.10.0'));
+  assert.ok(guide.includes('Panduan NEXUS PERSONAL 1.11.0'));
+  assert.ok(html.includes('<link rel="manifest" href="manifest.webmanifest">'));
+  assert.ok(html.includes("navigator.serviceWorker.register('./service-worker.js'"));
+  assert.ok(readme.includes('Android tanpa Termux (PWA'));
+  assert.ok(readme.includes('https://sihotangjesse-cloud.github.io/nexus-ai-company/'));
+  assert.ok(guide.includes('Menjalankan NEXUS di Android tanpa Termux (PWA)'));
   assert.ok(guide.includes('GGUF'));
   assert.ok(html.includes('<script src="local-workspace.js"></script>'));
   assert.ok(html.includes('<script src="github-reader.js"></script>'));
