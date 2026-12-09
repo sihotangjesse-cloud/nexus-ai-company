@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.17.0 — Atomic Workspace Approvals
+
+- Move file proposal approval checks into the same IndexedDB read/write transaction that updates files, project metadata, and proposal status.
+- Read the proposal, project, and current project files from that transaction so stale approvals cannot overwrite files created or edited by another tab.
+- Make cancellation a transactional status transition; a proposal can only be applied or cancelled once.
+- Recheck project file-count, UTF-8 size, path, and content constraints against the transactional snapshot before any file writes are queued.
+- Add transaction-focused tests for duplicate approvals, concurrent-tab conflicts, stale creates/updates, cancellation races, and project limits.
+- Preserve explicit owner approval, local-only data, and the no-new-dependency/no-paid-service model.
+
 ## 1.16.0 — Browser Workspace Storage Hardening
 
 - Bound the pending proposal queue to eight items and 8 MiB of combined UTF-8 before/after content, enforced inside one IndexedDB read/write transaction to prevent concurrent tabs from bypassing the limit.
