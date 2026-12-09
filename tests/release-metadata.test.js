@@ -10,7 +10,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.11.0', async () => 
     read('../CHANGELOG.md'), read('../README.md'), read('../PANDUAN_PERSONAL.md')
   ]);
   const pkg = JSON.parse(packageText), lock = JSON.parse(lockText);
-  assert.equal(pkg.version, '1.10.0');
+  assert.equal(pkg.version, '1.11.0');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
   assert.ok(html.includes('PERSONAL WORKSPACE · v1.11.0'));
