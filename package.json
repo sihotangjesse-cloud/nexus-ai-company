@@ -1,13 +1,13 @@
 {
   "name": "nexus-ai-company",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "private": true,
-  "description": "NEXUS PERSONAL — private workspace with a multi-step local AI agent with an IndexedDB project workspace and approval-first edits.",
+  "description": "NEXUS PERSONAL — private workspace with local AI Agent, browser project workspace, and no-key Web Research.",
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check auth.js && node --check usage-budget.js && node --check csp.js && node --check history.js && node --check workflow.js && node --check public/local-workspace.js && node --check public/github-reader.js && node --check public/project-intelligence.js && node --check public/browser-workspace.js && node --check public/agent-core.js && node --check public/local-agent.js && node --check public/service-worker.js && node scripts/check-frontend.mjs",
+    "check": "node --check server.js && node --check auth.js && node --check usage-budget.js && node --check csp.js && node --check history.js && node --check workflow.js && node --check public/local-workspace.js && node --check public/github-reader.js && node --check public/project-intelligence.js && node --check public/browser-workspace.js && node --check public/web-research.js && node --check public/agent-core.js && node --check public/local-agent.js && node --check public/service-worker.js && node scripts/check-frontend.mjs",
     "test": "node --test"
   },
   "engines": {
