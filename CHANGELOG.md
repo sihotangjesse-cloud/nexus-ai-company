@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.0 — Local Project Intelligence foundation
+
+- Add local retrieval across projects, tasks, notes, reports, and agenda entries using data already stored in this browser.
+- Include bounded, relevant project/task/note/report context in the local GGUF assistant prompt; no project data is sent to cloud AI.
+- Add Agent tools `project_search` and `project_context` for explicit project-aware retrieval.
+- Cache the new module in the PWA shell and add automated tests and syntax checks.
+- This is a foundation only: it does not add embeddings, GitHub write access, web search without the local bridge, or sandboxed application execution.
+
 ## 1.11.0 — Android PWA without Termux
 
 - Add an installable Progressive Web App shell with a web app manifest, icon, and scoped service worker.
