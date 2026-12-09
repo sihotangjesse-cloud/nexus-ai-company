@@ -58,7 +58,9 @@ test('local model can be unloaded to release memory and history can be cleared s
 test('assistant output is limited, escaped before rendering, and never claimed to have external tools', () => {
   assert.match(script, /reply\.slice\(0,10000\)/);
   assert.match(script, /esc\(item\.t\)/);
-  assert.match(chat, /tidak memiliki akses internet, file, GitHub, pembayaran, atau alat eksternal/);
+  assert.match(chat, /Kamu hanya menghasilkan teks; tindakan eksternal hanya dapat dilakukan melalui Agent dan alat yang dibatasi/);
+  assert.match(chat, /NexusProjectIntelligence/);
+  assert.match(chat, /buildContext\(message,S\)/);
   assert.match(html, /Jawaban dibatasi 256 token per pesan/);
 });
 
