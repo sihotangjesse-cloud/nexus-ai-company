@@ -1,4 +1,4 @@
-# Panduan NEXUS PERSONAL 1.15.0
+# Panduan NEXUS PERSONAL 1.15.1
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional, Browser Project Workspace di IndexedDB, dan File Workspace lokal melalui jembatan Python loopback. Browser Workspace berjalan dari PWA tanpa Termux. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, atau server AI.
 
@@ -11,6 +11,7 @@ NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsiona
 5. Tekan **Baca di NEXUS** untuk membaca teks halaman publik melalui Jina Reader.
 6. Tekan **Simpan referensi** pada hasil atau **Simpan sumber & catatan** pada panel bacaan.
 7. Gunakan **Salin daftar Markdown** atau **Unduh .md** untuk mengekspor referensi yang tersimpan.
+8. Untuk membaca artikel tanpa memakai kuota Jina Reader, buka artikel di browser, salin teksnya, lalu tempel URL, judul, dan teks ke bagian **Baca teks secara lokal**. Tekan **Baca secara lokal**. Teks diproses di browser tanpa permintaan ke layanan pembaca eksternal.
 
 Sumber: GDELT untuk berita dalam rentang tiga bulan, Wikipedia ID/EN untuk ensiklopedia, OpenAlex dan Crossref untuk metadata karya ilmiah, serta Jina Reader untuk membaca URL publik. Tidak diperlukan API key, akun berbayar, langganan, atau Termux.
 

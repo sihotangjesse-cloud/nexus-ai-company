@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.1 — Local Web Reader
+
+- Add a local pasted-text reader so articles can be reviewed without calling Jina Reader or consuming its provider request quota.
+- Allow the Web Research Agent read tool to process user-supplied article text locally while retaining source URL validation and untrusted-content handling.
+- Keep automatic URL reading through Jina as an optional path; provider-enforced rate limits cannot be removed by client-side code.
+- Preserve the no-API-key, no-payment, no-credit, and no-new-dependency operating model.
+
 ## 1.15.0 — Browser Web Research
 
 - Add a browser-native Web Research workspace that searches open news, encyclopedia, and scholarly metadata sources without Termux, Python, API keys, paid inference, or new dependencies.
