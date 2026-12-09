@@ -16,7 +16,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.15.0', async () => 
   assert.ok(html.includes('PERSONAL WORKSPACE · v1.15.0'));
   assert.ok(html.includes("appVersion:'1.15.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
-  assert.ok(changelog.startsWith('# Changelog\n\n## 1.15.0 — Browser Project Workspace'));
+  assert.ok(changelog.startsWith('# Changelog\n\n## 1.15.0 — Browser Web Research'));
   assert.ok(readme.includes('Versi 1.15.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
   assert.ok(readme.includes('Project Intelligence lokal v1.12.0'));
@@ -42,14 +42,14 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.15.0', async () => 
   assert.ok(guide.includes('Browser Web Research v1.15.0'));
   assert.ok(html.includes("['browser-workspace','Browser Workspace','tasks']"));
   assert.ok(html.includes('<script src="local-agent.js"></script>'));
-  assert.ok(readme.includes('Browser Project Workspace v1.15.0'));
-  assert.ok(guide.includes('Browser Project Workspace v1.15.0'));
-  assert.ok(readme.includes('Local AI Agent v1.10.0'));
+  assert.ok(readme.includes('Browser Project Workspace v1.14.0'));
+  assert.ok(guide.includes('Browser Project Workspace v1.14.0'));
+  assert.ok(readme.includes('Local AI Agent + Web Research v1.15.0'));
   assert.ok(readme.includes('web_search'));
   assert.ok(readme.includes('Hanya kata kunci pencarian'));
-  assert.ok(guide.includes('Pencarian web menerima kata kunci'));
+  assert.ok(guide.includes('Pencarian menerima kata kunci 2–180 karakter'));
   assert.ok(guide.includes('DuckDuckGo'));
-  assert.ok(guide.includes('Menggunakan Local AI Agent v1.10.0'));
+  assert.ok(guide.includes('Menggunakan Local AI Agent + Web Research v1.15.0'));
   assert.ok(changelog.includes('Local AI Agent Tool Loop'));
   assert.ok(html.includes("['github','GitHub','tasks']"));
   assert.ok(readme.includes('GitHub Explorer publik hanya-baca'));
