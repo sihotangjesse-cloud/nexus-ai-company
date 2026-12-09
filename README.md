@@ -152,3 +152,9 @@ Edit nama brand, label, judul, deskripsi, teks tombol, warna utama, tiga kartu f
 ## Pemeriksaan kode
 
 GitHub Actions menjalankan instalasi dari lockfile, pemeriksaan sintaks frontend, tes otomatis Node.js, dan tes API jembatan workspace Python. Tes memeriksa batas loopback, path traversal, persetujuan penyimpanan, konflik file, dan pemeriksaan sintaks tanpa menjalankan kode. Keberhasilan CI tidak menggantikan uji langsung di ponsel.
+## Pemulihan deploy GitHub Pages
+
+- Push ke `main` atau pemicu manual `workflow_dispatch` membuat run deployment baru.
+- Bila langkah Deploy gagal saat membaca metadata artefak setelah upload berhasil, periksa jumlah artefak `github-pages` pada run tersebut.
+- Hindari mengulang hanya job Deploy berkali-kali pada run yang sama: percobaan ulang dapat meninggalkan lebih dari satu artefak dengan nama sama dan membuat aksi Deploy menolak memilihnya.
+- Untuk pemulihan, gunakan run workflow yang baru agar satu artefak `github-pages` dibuat dalam konteks run baru. Pastikan commit yang dipublikasikan adalah HEAD `main`.
