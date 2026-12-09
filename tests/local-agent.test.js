@@ -9,6 +9,7 @@ const [html, agent] = await Promise.all([
 ]);
 
 test('Local Agent is connected to the assistant page and local GGUF engine', () => {
+  assert.ok(html.includes('<script src="project-intelligence.js"></script>'));
   assert.ok(html.includes('<script src="local-agent.js"></script>'));
   assert.match(html, /window\.NexusLocalAI=\{getEngine:\(\)=>LOCAL_AI\.engine\}/);
   assert.match(html, /window\.NexusAgent\.run\(f,LOCAL_AI\.engine\)/);
@@ -18,7 +19,7 @@ test('Local Agent is connected to the assistant page and local GGUF engine', () 
 
 test('Agent exposes only bounded read/check/propose tools and caps tool calls at three', () => {
   assert.match(agent, /var MAX_STEPS = 3/);
-  for (const name of ['workspace_list','workspace_read','workspace_check','github_list','github_read','workspace_propose_write','web_search']) {
+  for (const name of ['project_search','project_context','workspace_list','workspace_read','workspace_check','github_list','github_read','workspace_propose_write','web_search']) {
     assert.ok(agent.includes("'" + name + "'") || agent.includes('=== "' + name + '"'), 'missing allowlisted tool ' + name);
   }
   assert.match(agent, /for \(var step = 0; step < MAX_STEPS; step \+= 1\)/);
