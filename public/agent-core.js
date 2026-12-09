@@ -6,6 +6,8 @@
   var MAX_CONTEXT_CHARS = 2600;
   var ALLOWED_TOOLS = Object.freeze([
     'project_search', 'project_context',
+    'browser_project_list', 'browser_project_create',
+    'browser_workspace_list', 'browser_workspace_read', 'browser_workspace_propose_write',
     'workspace_list', 'workspace_read', 'workspace_check',
     'github_list', 'github_read', 'workspace_propose_write', 'web_search'
   ]);
