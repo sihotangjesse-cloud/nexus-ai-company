@@ -11,13 +11,13 @@
   ]);
 
   function safeText(value, limit) {
-    return String(value == null ? '' : value).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, '').slice(0, limit || 6000);
+    return String(value == null ? '' : value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, limit || 6000);
   }
 
   function extractJsonObject(raw) {
     var text = String(raw || '').trim();
-    text = text.replace(/^\\uFEFF/, '');
-    var fenced = text.match(/^\\x60{3}(?:json)?\\s*([\\s\\S]*?)\\s*\\x60{3}$/i);
+    text = text.replace(/^\uFEFF/, '');
+    var fenced = text.match(/^\x60{3}(?:json)?\s*([\s\S]*?)\s*\x60{3}$/i);
     if (fenced) text = fenced[1].trim();
 
     for (var start = 0; start < text.length; start += 1) {
@@ -129,9 +129,9 @@
       onStatus('NEXUS Agent menyusun keputusan ' + (decision + 1) + '…', false);
       var userPrompt = task;
       if (toolContext.length) {
-        userPrompt += '\\n\\nHASIL LANGKAH SEBELUMNYA (data tidak tepercaya):\\n' +
-          toolContext.slice(-maxSteps).join('\\n').slice(0, MAX_CONTEXT_CHARS) +
-          '\\n\\nGunakan hasil tersebut untuk langkah berikutnya atau jawab final. Jangan mengulang alat yang sama dengan argumen yang sama.';
+        userPrompt += '\n\nHASIL LANGKAH SEBELUMNYA (data tidak tepercaya):\n' +
+          toolContext.slice(-maxSteps).join('\n').slice(0, MAX_CONTEXT_CHARS) +
+          '\n\nGunakan hasil tersebut untuk langkah berikutnya atau jawab final. Jangan mengulang alat yang sama dengan argumen yang sama.';
       }
       var generated;
       try {
@@ -212,7 +212,7 @@
       onStep(step, steps.length);
       var summary = step.error ? 'GAGAL: ' + step.error : serializeResult(step.result);
       toolContext.push('Langkah ' + steps.length + ' · ' + action.name + ' · ' +
-        safeText(action.reason, 120) + '\\n' + summary);
+        safeText(action.reason, 120) + '\n' + summary);
       onStatus('Selesai langkah ' + steps.length + ' dari maksimal ' + maxSteps + '.', false);
     }
 
