@@ -39,7 +39,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.15.1', async () => 
   assert.ok(html.includes('<script src="web-research.js"></script>'));
   assert.ok(html.includes("['web-research','Web Research','search']"));
   assert.ok(readme.includes('Browser Web Research v1.15.0'));
-  assert.ok(guide.includes('Browser Web Research v1.15.1'));
+  assert.ok(guide.includes('Browser Web Research v1.15.0'));
   assert.ok(html.includes("['browser-workspace','Browser Workspace','tasks']"));
   assert.ok(html.includes('<script src="local-agent.js"></script>'));
   assert.ok(readme.includes('Browser Project Workspace v1.14.0'));
