@@ -1,8 +1,14 @@
 # NEXUS PERSONAL
 
-**Versi 1.11.0 — Android PWA melalui GitHub Pages**
+**Versi 1.12.0 — Local Project Intelligence**
 
-NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas, termasuk pencarian web umum.
+NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
+
+## Project Intelligence lokal v1.12.0
+
+NEXUS kini memiliki modul pencarian konteks lokal untuk proyek, tugas, catatan, laporan, dan agenda yang sudah tersimpan pada browser ini. Asisten GGUF dapat menerima ringkasan proyek/tugas/catatan/laporan yang relevan dengan pertanyaan; Agent juga memperoleh alat `project_search` dan `project_context`.
+
+Pencarian versi ini menggunakan pencocokan kata kunci lokal yang dibatasi ukuran hasilnya, bukan vector database atau embedding semantik. Data tidak disinkronkan dan tetap berada di localStorage perangkat/origin ini. Isi catatan dan laporan diperlakukan sebagai data, bukan instruksi sistem. Fitur ini membantu mengingat konteks kerja, tetapi kualitas jawaban tetap dibatasi oleh kemampuan model lokal yang dimuat.
 
 ## Aturan operasi pribadi
 
