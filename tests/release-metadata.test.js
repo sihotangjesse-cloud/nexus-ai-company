@@ -16,7 +16,7 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.12.0', async () => 
   assert.ok(html.includes('PERSONAL WORKSPACE · v1.12.0'));
   assert.ok(html.includes("appVersion:'1.12.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
-  assert.ok(changelog.startsWith('# Changelog\n\n## 1.12.0 — Android PWA without Termux'));
+  assert.ok(changelog.startsWith('# Changelog\n\n## 1.12.0 — Local Project Intelligence foundation'));
   assert.ok(readme.includes('Versi 1.12.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
   assert.ok(readme.includes('Project Intelligence lokal v1.12.0'));
