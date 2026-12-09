@@ -1,8 +1,17 @@
 # NEXUS PERSONAL
 
-**Versi 1.13.0 — Multi-step AI Agent**
+**Versi 1.14.0 — Browser Project Workspace & Multi-step AI Agent**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
+
+## Browser Project Workspace v1.14.0
+
+- Buat dan kelola proyek web langsung dari PWA pada halaman **Browser Workspace** tanpa Termux atau Python bridge.
+- Simpan file HTML, CSS, JavaScript/TypeScript, JSON, Markdown, SVG, dan YAML di IndexedDB browser.
+- Agent dapat membuat proyek, membaca daftar/isi file, serta mengajukan perubahan hingga 10 file sekaligus.
+- Tidak ada file yang diubah oleh Agent sebelum pemilik meninjau dan menyetujui usulannya.
+- Pratinjau hanya merender HTML/CSS dalam iframe sandbox dengan JavaScript dinonaktifkan; pemeriksaan ini bukan eksekusi aplikasi.
+- Ekspor proyek sebagai ZIP untuk dipindahkan ke komputer. File tetap tersimpan pada browser dan alamat PWA yang sama, bukan di folder Android dan tidak tersinkron otomatis.
 
 ## Project Intelligence lokal v1.12.0
 
