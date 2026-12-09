@@ -1,6 +1,16 @@
-# Panduan NEXUS PERSONAL 1.11.0
+# Panduan NEXUS PERSONAL 1.12.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional dan File Workspace lokal. Inferensi AI berjalan di browser; File Workspace hanya mengelola file teks dalam folder khusus melalui jembatan Python loopback. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, hosting, atau server AI.
+
+## Project Intelligence lokal
+
+NEXUS PERSONAL v1.12.0 dapat mencari kata kunci pada proyek, tugas, catatan, laporan, dan agenda yang sudah tersimpan di localStorage browser yang sedang digunakan. Modul ini tidak mengunggah data ke AI cloud dan tidak menyinkronkan data antarperangkat.
+
+Asisten GGUF menyisipkan konteks proyek/tugas/catatan/laporan yang relevan ke prompt lokal, dengan batas ukuran konteks 2.600 karakter. Agent mempunyai dua alat tambahan:
+- `project_search`: mencari proyek, tugas, catatan, atau laporan berdasarkan kata kunci.
+- `project_context`: membaca detail proyek dan tugas yang terhubung ke proyek tersebut.
+
+Pencarian ini berupa pencocokan kata kunci terukur, bukan vector embedding atau pencarian semantik. Catatan dan hasil pencarian tetap diperlakukan sebagai data tidak tepercaya, bukan instruksi sistem. Jika informasi tidak tercatat atau kata kunci tidak cocok, hasil bisa kosong. Kecerdasan dan ketepatan jawaban tetap bergantung pada model GGUF yang digunakan.
 
 ## 1. Menjalankan NEXUS di Android tanpa Termux (PWA)
 
