@@ -4,27 +4,27 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('NEXUS PERSONAL release metadata is synchronized for v1.13.0', async () => {
+test('NEXUS PERSONAL release metadata is synchronized for v1.14.0', async () => {
   const [packageText, lockText, html, changelog, readme, guide] = await Promise.all([
     read('../package.json'), read('../package-lock.json'), read('../public/index.html'),
     read('../CHANGELOG.md'), read('../README.md'), read('../PANDUAN_PERSONAL.md')
   ]);
   const pkg = JSON.parse(packageText), lock = JSON.parse(lockText);
-  assert.equal(pkg.version, '1.13.0');
+  assert.equal(pkg.version, '1.14.0');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
-  assert.ok(html.includes('PERSONAL WORKSPACE · v1.13.0'));
-  assert.ok(html.includes("appVersion:'1.13.0'"));
+  assert.ok(html.includes('PERSONAL WORKSPACE · v1.14.0'));
+  assert.ok(html.includes("appVersion:'1.14.0'"));
   assert.ok(html.includes("['asisten','Asisten AI','ai']"));
-  assert.ok(changelog.startsWith('# Changelog\n\n## 1.13.0 — Multi-step AI Agent core'));
-  assert.ok(readme.includes('Versi 1.13.0'));
+  assert.ok(changelog.startsWith('# Changelog\n\n## 1.14.0 — Browser Project Workspace'));
+  assert.ok(readme.includes('Versi 1.14.0'));
   assert.ok(readme.includes('Asisten AI generatif lokal'));
   assert.ok(readme.includes('Project Intelligence lokal v1.12.0'));
-  assert.ok(readme.includes('AI Agent Core v1.13.0'));
-  assert.ok(guide.includes('AI Agent Core v1.13.0'));
+  assert.ok(readme.includes('AI Agent Core v1.14.0'));
+  assert.ok(guide.includes('AI Agent Core v1.14.0'));
   assert.ok(guide.includes('Project Intelligence lokal'));
   assert.ok(changelog.includes('Local Project Intelligence foundation'));
-  assert.ok(guide.includes('Panduan NEXUS PERSONAL 1.13.0'));
+  assert.ok(guide.includes('Panduan NEXUS PERSONAL 1.14.0'));
   assert.ok(html.includes('<link rel="manifest" href="manifest.webmanifest">'));
   assert.ok(html.includes("navigator.serviceWorker.register('./service-worker.js'"));
   assert.ok(readme.includes('Android tanpa Termux (PWA'));
@@ -35,7 +35,11 @@ test('NEXUS PERSONAL release metadata is synchronized for v1.13.0', async () => 
   assert.ok(html.includes('<script src="github-reader.js"></script>'));
   assert.ok(html.includes('<script src="project-intelligence.js"></script>'));
   assert.ok(html.includes('<script src="agent-core.js"></script>'));
+  assert.ok(html.includes('<script src="browser-workspace.js"></script>'));
+  assert.ok(html.includes("['browser-workspace','Browser Workspace','tasks']"));
   assert.ok(html.includes('<script src="local-agent.js"></script>'));
+  assert.ok(readme.includes('Browser Project Workspace v1.14.0'));
+  assert.ok(guide.includes('Browser Project Workspace v1.14.0'));
   assert.ok(readme.includes('Local AI Agent v1.10.0'));
   assert.ok(readme.includes('web_search'));
   assert.ok(readme.includes('Hanya kata kunci pencarian'));
