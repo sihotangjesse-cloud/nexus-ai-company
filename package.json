@@ -1,8 +1,8 @@
 {
   "name": "nexus-ai-company",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "private": true,
-  "description": "NEXUS PERSONAL — local AI agent with bounded web search, approval-first workspace tools, and read-only public GitHub access.",
+  "description": "NEXUS PERSONAL — private workspace with local project intelligence and bounded AI-agent tools.",
   "type": "module",
   "scripts": {
     "start": "node server.js",
