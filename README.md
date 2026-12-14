@@ -1,6 +1,6 @@
 # NEXUS PERSONAL
 
-**Versi 1.18.0 — Local Sena Team Leader**
+**Versi 1.19.0 — Local Agent Conversation Memory**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
 
@@ -49,6 +49,10 @@ Pencarian versi ini menggunakan pencocokan kata kunci lokal yang dibatasi ukuran
 Agent lokal kini memakai mesin orkestrasi terpisah dan teruji. Satu instruksi dapat menjalankan maksimal enam pemanggilan alat, lalu mendapat satu keputusan tambahan untuk sintesis akhir. Agent memasukkan hasil alat sebelumnya ke keputusan berikutnya, dapat memilih jalur alternatif setelah error, dan mencegah pemanggilan identik berulang.
 
 Daftar alat tetap dibatasi: pencarian konteks proyek lokal, pembacaan file workspace melalui jembatan lokal, pemeriksaan sintaks yang tersedia di jembatan, pembacaan repository GitHub publik, pencarian web melalui jembatan Python, serta usulan perubahan file. Usulan file berhenti menunggu persetujuan pemilik sebelum disimpan. Belum ada eksekusi kode aplikasi, commit/push GitHub, repository privat, atau akses shell bebas.
+
+## Memori percakapan Agent lokal v1.19.0
+
+Agent kini mengingat konteks percakapan sebelumnya saat kamu memberi instruksi lanjutan. Maksimal 12 pesan pengguna/jawaban disimpan di localStorage browser; hingga enam pesan terbaru (maksimal 1.400 karakter) diberikan kepada model GGUF lokal sebagai konteks. Riwayat ditandai sebagai data tidak tepercaya dan instruksi terbaru tetap menjadi prioritas. Gunakan **Bersihkan riwayat** untuk menghapusnya. Data tetap di browser pada perangkat/origin ini, tidak disinkronkan atau dikirim ke server, dan dapat hilang saat data situs dihapus. Jangan masukkan password, token, atau rahasia proyek.
 
 ## Aturan operasi pribadi
 

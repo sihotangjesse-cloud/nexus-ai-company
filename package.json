@@ -1,13 +1,13 @@
 {
   "name": "nexus-ai-company",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "private": true,
   "description": "NEXUS PERSONAL — personal local AI Agent workspace with browser Web Research and a quota-free local article reader.",
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check auth.js && node --check usage-budget.js && node --check csp.js && node --check history.js && node --check workflow.js && node --check public/local-workspace.js && node --check public/github-reader.js && node --check public/project-intelligence.js && node --check public/browser-workspace.js && node --check public/web-research.js && node --check public/agent-core.js && node --check public/sena-local.js && node --check public/local-agent.js && node --check public/service-worker.js && node scripts/check-frontend.mjs",
+    "check": "node --check server.js && node --check auth.js && node --check usage-budget.js && node --check csp.js && node --check history.js && node --check workflow.js && node --check public/local-workspace.js && node --check public/github-reader.js && node --check public/project-intelligence.js && node --check public/browser-workspace.js && node --check public/web-research.js && node --check public/agent-memory.js && node --check public/agent-core.js && node --check public/sena-local.js && node --check public/local-agent.js && node --check public/service-worker.js && node scripts/check-frontend.mjs",
     "test": "node --test"
   },
   "engines": {
