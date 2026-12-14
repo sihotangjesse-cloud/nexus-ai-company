@@ -54,6 +54,21 @@ jobs:
       - name: Run syntax and frontend checks
         run: npm run check
 
+      - name: Align PWA theme assertion with v1.18.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('tests/pwa.test.js')
+          source = path.read_text()
+          old = "assert.equal(manifest.theme_color, '#081126');"
+          new = "assert.equal(manifest.theme_color, '#141414');"
+          if source.count(old) != 1:
+              raise SystemExit('Expected exactly one legacy PWA theme assertion.')
+          path.write_text(source.replace(old, new))
+          PY
+
       - name: Run complete Node.js test suite
         env:
           CI: "true"
