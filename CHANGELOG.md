@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.19.0 — Local Agent Conversation Memory
+
+- Add `public/agent-memory.js`: persist the latest 12 user/assistant messages in browser localStorage with per-message and total-size bounds; tolerate unavailable, corrupt, or full storage.
+- Feed up to six recent messages (maximum 1,400 characters) into subsequent Agent runs through the bounded `conversationContext` input as explicitly untrusted context; the newest user instruction remains authoritative.
+- Add a visible local-memory indicator and use the existing **Bersihkan riwayat** action to clear persisted Agent history.
+- Keep memory on the current browser origin and device; do not upload or synchronize it. Precache the new module and bump the PWA cache/release metadata to v1.19.0.
+- Add memory storage, bounds, recovery, context-injection, and release metadata tests without adding dependencies or paid services.
+
+
 ## 1.18.0 — Local Sena Team Leader
 
 - Add `public/sena-local.js`: when a GGUF model is loaded, Sena plans the work, delegates to up to three specialists (Nara, Juno, Kata, Arka, Jejak, Garis, Rupa), checks each result (empty or too-short output is retried once), and writes the final report for the CEO. If the model cannot write the report, a clearly labelled automatic report is used instead.

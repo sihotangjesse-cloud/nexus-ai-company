@@ -3,11 +3,12 @@
 
   var MAX_STEPS = 6;
   var MAX_TEXT = 3600;
+  var memory = window.NexusAgentMemory && typeof window.NexusAgentMemory.create === 'function' ? window.NexusAgentMemory.create() : null;
   var state = {
     busy: false,
     status: '',
     statusError: false,
-    messages: [],
+    messages: memory ? memory.load() : [],
     steps: [],
     proposal: null
   };
@@ -18,6 +19,11 @@
     });
   }
   function notify() { window.dispatchEvent(new Event('nexus-agent-updated')); }
+  function addMessage(role, text) {
+    state.messages.push({ role: role, text: String(text == null ? '' : text) });
+    state.messages = memory ? memory.save(state.messages) : state.messages.slice(-12);
+  }
+  function priorConversation() { return memory ? memory.context(state.messages) : ''; }
   function setStatus(message, error) {
     state.status = String(message || '');
     state.statusError = !!error;
@@ -231,8 +237,9 @@
   function view() {
     var ready = !!(window.NexusLocalAI && window.NexusLocalAI.getEngine && window.NexusLocalAI.getEngine());
     return '<section class="c" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>Agent AI · Pemanggilan alat lokal</h2><span class="chip">' +
-      (ready ? 'MODEL SIAP' : 'MODEL BELUM DIMUAT') + '</span></div>' +
+      (ready ? 'MODEL SIAP' : 'MODEL BELUM DIMUAT') + '</span><span class="chip">MEMORI LOKAL</span></div>' +
       '<p class="mu">Agent dapat meriset web langsung dari PWA tanpa Termux melalui sumber berita, ensiklopedia, dan publikasi ilmiah; membaca halaman publik; membaca repository GitHub publik; serta membuat, membaca, dan mengusulkan perubahan file di Browser Workspace. File Workspace perangkat tetap memerlukan jembatan lokal. Semua perubahan file menunggu persetujuan. Model dan proses inferensi tetap lokal.</p>' +
+      '<p class="mu">Memori percakapan: maksimal 12 pesan disimpan di browser ini. Hingga enam pesan terbaru (maksimal 1.400 karakter) dipakai sebagai konteks saat kamu memberi instruksi lanjutan. Tidak disinkronkan ke perangkat lain; gunakan Bersihkan riwayat untuk menghapusnya.</p>' +
       (!ready ? '<p class="demo">Muat model GGUF terlebih dahulu di bagian Model Lokal pada halaman ini.</p>' : '') +
       '<form data-f="local-agent-task"><label for="local-agent-task">Perintah untuk NEXUS Agent</label><textarea id="local-agent-task" name="task" rows="3" maxlength="1800" placeholder="Contoh: Baca README.md dari workspace, lalu periksa package.json." ' + (!ready || state.busy ? 'disabled' : '') + ' required></textarea>' +
       '<div class="row" style="margin-top:10px"><button type="submit" ' + (!ready || state.busy ? 'disabled' : '') + '>' + (state.busy ? 'Agent sedang bekerja…' : 'Jalankan Agent') + '</button><button type="button" class="sec" data-a="local-agent-clear" ' + (state.busy ? 'disabled' : '') + '>Bersihkan riwayat</button></div>' +
@@ -259,7 +266,8 @@
     if (state.busy) return;
 
     state.busy = true;
-    state.messages.push({ role: 'user', text: task });
+    var priorConversationContext = priorConversation();
+    addMessage('user', task);
     state.steps = [];
     state.proposal = null;
     setStatus('NEXUS Agent mulai bekerja…', false);
@@ -294,6 +302,7 @@
       var result = await window.NexusAgentCore.run({
         engine: engine,
         task: task,
+        conversationContext: priorConversationContext,
         systemPrompt: system,
         maxSteps: MAX_STEPS,
         runTool: runTool,
@@ -308,10 +317,10 @@
 
       if (result.status === 'awaiting_approval') {
         if (result.proposal && result.proposal.browser_workspace) state.proposal = result.proposal;
-        state.messages.push({ role: 'assistant', text: result.message });
+        addMessage('assistant', result.message);
         setStatus('Usulan perubahan siap ditinjau. File belum disimpan.', false);
       } else {
-        state.messages.push({ role: 'assistant', text: String(result.message || 'Agent berhenti tanpa ringkasan.') });
+        addMessage('assistant', String(result.message || 'Agent berhenti tanpa ringkasan.'));
         var isError = ['error', 'invalid_response', 'rejected'].indexOf(result.status) >= 0;
         setStatus(result.status === 'completed' ? 'Agent selesai.' :
           result.status === 'step_limit' ? 'Batas langkah Agent tercapai.' :
@@ -319,7 +328,7 @@
           result.status === 'rejected' ? 'Tindakan yang diminta ditolak.' : 'Agent berhenti karena kendala.', isError);
       }
     } catch (error) {
-      state.messages.push({ role: 'assistant', text: 'Agent mengalami kendala: ' + String(error && error.message || error).slice(0, 500) });
+      addMessage('assistant', 'Agent mengalami kendala: ' + String(error && error.message || error).slice(0, 500));
       setStatus('Agent mengalami kendala.', true);
     } finally {
       state.busy = false;
@@ -332,7 +341,7 @@
     if (!window.confirm('Setujui dan simpan file ' + proposal.path + '?')) return;
     await postLocal('/__nexus/apply', { proposal_id: proposal.id });
     state.proposal = null;
-    state.messages.push({ role: 'assistant', text: 'Perubahan disimpan setelah persetujuan pengguna: ' + proposal.path });
+    addMessage('assistant', 'Perubahan disimpan setelah persetujuan pengguna: ' + proposal.path);
     setStatus('File berhasil disimpan ke workspace lokal.', false);
   }
   function handleClick(button) {
@@ -350,9 +359,10 @@
     if (action === 'local-agent-clear') {
       if (!window.confirm('Bersihkan riwayat kerja Agent ini?')) return Promise.resolve();
       state.messages = [];
+      var historyCleared = memory ? memory.clear() : true;
       state.steps = [];
       state.proposal = null;
-      setStatus('Riwayat Agent dibersihkan.', false);
+      setStatus(historyCleared ? 'Riwayat Agent dibersihkan.' : 'Riwayat dibersihkan untuk sesi ini, tetapi penyimpanan browser tidak dapat dihapus.', !historyCleared);
       return Promise.resolve();
     }
     return Promise.resolve();
