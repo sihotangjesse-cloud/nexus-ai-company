@@ -24,10 +24,17 @@ test('AI connection header exposes verified, configured, setup, and loading stat
   assert.match(html, /MEMERIKSA SERVER/);
 });
 
-test('mobile navigation fits expanded routes in a visible three-row grid', () => {
-  assert.match(html, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
-  assert.match(html, /grid-template-rows:repeat\(3,minmax\(37px,auto\)\)/);
+test('mobile navigation uses a drawer for every route and a four-tab bottom bar', () => {
+  assert.match(html, /nav#nav\{position:fixed;/);
+  assert.match(html, /body\.nav-open nav#nav\{transform:none;visibility:visible/);
+  assert.match(html, /<div id="tabbar" class="tabbar" role="navigation" aria-label="Pintasan utama">/);
+  assert.match(html, /data-a="nav-toggle" aria-label="Buka menu"/);
   assert.match(html, /safe-area-inset-bottom/);
+  const tabs = html.match(/const TABS=\[(\[.*?\])\];/)?.[1];
+  assert.ok(tabs, 'TABS must exist');
+  const ids = [...tabs.matchAll(/\['([a-z-]+)','/g)].map((m) => m[1]);
+  assert.equal(ids.length, 4);
+  for (const id of ids) assert.ok(html.includes(`['${id}','`) && html.includes(`<a href="#\${n[0]}"`) , `tab ${id} must be a real route`);
   assert.ok(html.includes("['browser-workspace','Browser Workspace','tasks']"));
 });
 

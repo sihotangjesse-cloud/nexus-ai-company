@@ -16,7 +16,7 @@ test('PWA manifest describes a standalone app with a local icon', () => {
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
-  assert.equal(manifest.theme_color, '#081126');
+  assert.equal(manifest.theme_color, '#141414');
   assert.equal(manifest.icons[0].src, 'icons/nexus-icon.svg');
   assert.equal(manifest.icons[0].sizes, 'any');
   assert.match(icon, /<svg[\s>]/);

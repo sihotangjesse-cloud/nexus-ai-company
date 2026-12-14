@@ -1,8 +1,14 @@
 # NEXUS PERSONAL
 
-**Versi 1.17.0 — Atomic Workspace Approvals**
+**Versi 1.18.0 — Local Sena Team Leader**
 
 NEXUS PERSONAL adalah aplikasi pribadi untuk satu pemilik. Kamu dapat mengelola proyek website, checklist, tugas, ide, catatan, dan laporan; menggunakan asisten generatif kecil di browser melalui WebAssembly; membaca repository GitHub publik; serta menjalankan Agent AI lokal dengan alat terbatas dan pencarian web melalui jembatan lokal.
+
+## Sena Team Leader lokal v1.18.0
+
+Di menu Koordinasi, jika model GGUF sudah dimuat (menu Asisten AI), Sena menjalankan alur kerja: memahami instruksi, memilih hingga tiga spesialis berdasarkan kata kunci, membagi tugas, memeriksa hasil (hasil kosong atau terlalu pendek diminta ulang satu kali), lalu menyusun laporan akhir untuk CEO. Hasil spesialis masuk ke daftar Tugas untuk kamu periksa.
+
+Batas yang jujur: Sena dan semua spesialis adalah peran yang dijalankan bergantian oleh satu model lokal, bukan beberapa AI terpisah. Prosesnya bisa memakan beberapa menit di ponsel, model kecil bisa salah, dan Sena tidak menjalankan kode atau mengubah file. Tanpa model yang dimuat, Koordinasi tetap memakai template offline.
 
 ## Browser Web Research v1.15.0
 

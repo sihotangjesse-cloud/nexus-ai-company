@@ -167,3 +167,87 @@ test('Agent accepts only a positive bounded tool-step limit', async () => {
   assert.equal(result.status, 'completed');
   assert.equal(calls, 2);
 });
+
+test('Agent keeps the newest tool result in the next decision when the context budget is exceeded', async () => {
+  let fourthPrompt = '';
+  const engine = fakeEngine([
+    { type: 'tool', name: 'project_search', args: { query: 'q1' } },
+    { type: 'tool', name: 'project_search', args: { query: 'q2' } },
+    { type: 'tool', name: 'project_search', args: { query: 'q3' } },
+    { type: 'final', message: 'Selesai membaca tiga hasil.' }
+  ], (options, index) => {
+    if (index === 3) fourthPrompt = options.messages[1].content;
+  });
+  const result = await core.run({
+    engine, task: 'Cari tiga hal berbeda', systemPrompt: prompt,
+    runTool: async (_name, args) => ({ marker: 'MARKER_' + args.query, pad: 'x'.repeat(2500) })
+  });
+  assert.equal(result.status, 'completed');
+  assert.match(fourthPrompt, /MARKER_q3/, 'hasil langkah terbaru harus tetap ada');
+  assert.match(fourthPrompt, /\[dipotong\]/);
+  const context = fourthPrompt.split('data tidak tepercaya):\n')[1].split('\n\nGunakan hasil')[0];
+  assert.ok(context.length <= 2600, 'konteks alat tidak boleh melebihi 2600 karakter');
+});
+
+test('buildToolContext returns entries oldest-to-newest, drops the oldest first and never exceeds the budget', () => {
+  const entries = ['A'.repeat(900), 'B'.repeat(900), 'C'.repeat(900)];
+  const out = core.buildToolContext(entries, 1500);
+  assert.ok(out.length <= 1500);
+  assert.ok(out.includes('C'.repeat(900)), 'entri terbaru utuh');
+  assert.ok(out.indexOf('B') < out.indexOf('C'));
+  assert.ok(!out.includes('A'), 'entri tertua dibuang lebih dulu');
+  assert.equal(core.buildToolContext(['ringkas', 'pendek'], 2600), 'ringkas\npendek');
+  const tiny = core.buildToolContext(['Z'.repeat(5000)], 300);
+  assert.ok(tiny.length <= 300 && tiny.endsWith('[dipotong]'));
+  assert.equal(core.buildToolContext([], 100), '');
+});
+
+test('Claim guard flags actions that no Agent tool can perform and keeps the run completed', async () => {
+  const engine = fakeEngine([
+    { type: 'final', message: 'Perubahan sudah di-commit dan berhasil di-push ke GitHub.' }
+  ]);
+  const result = await core.run({
+    engine, task: 'Perbaiki bug lalu simpan', systemPrompt: prompt, runTool: async () => ({})
+  });
+  assert.equal(result.status, 'completed');
+  assert.match(result.message, /^Perubahan sudah di-commit/);
+  assert.match(result.message, /Peringatan verifikasi NEXUS/);
+  assert.equal(result.verification.toolSteps, 0);
+  assert.equal(result.verification.warnings.length, 1);
+});
+
+test('Claim guard flags file-save and code-execution claims, but not negated statements', () => {
+  assert.equal(core.claimWarnings('File index.html sudah disimpan di workspace.', []).length, 1);
+  assert.equal(core.claimWarnings('Saya telah menjalankan tes proyek dan semuanya lulus.', []).length, 1);
+  assert.deepEqual(core.claimWarnings('Tidak ada alat untuk commit atau push ke GitHub.', []), []);
+  assert.deepEqual(core.claimWarnings('Belum ada file yang disimpan; usulan menunggu persetujuan.', []), []);
+  assert.deepEqual(core.claimWarnings('Proyek ditemukan dan konteksnya sudah dibaca.', []), []);
+});
+
+test('Claim guard accepts a project-creation claim only after browser_project_create succeeded', () => {
+  const claim = 'Proyek baru sudah dibuat di workspace browser.';
+  assert.equal(core.claimWarnings(claim, []).length, 1);
+  assert.equal(core.claimWarnings(claim, [{ name: 'browser_project_create', error: '' }]).length, 0);
+  assert.equal(core.claimWarnings(claim, [{ name: 'browser_project_create', error: 'gagal' }]).length, 1);
+});
+
+test('Completed runs report verification counts for successful and failed tool steps', async () => {
+  const engine = fakeEngine([
+    { type: 'tool', name: 'project_search', args: { query: 'a' } },
+    { type: 'tool', name: 'workspace_read', args: { path: 'x.md' } },
+    { type: 'final', message: 'Satu alat berhasil, satu gagal.' }
+  ]);
+  const result = await core.run({
+    engine, task: 'Cari dan baca', systemPrompt: prompt,
+    runTool: async (name) => { if (name === 'workspace_read') throw new Error('bridge mati'); return { ok: true }; }
+  });
+  assert.deepEqual(result.verification, { toolSteps: 2, succeeded: 1, failed: 1, warnings: [] });
+  assert.equal(result.message, 'Satu alat berhasil, satu gagal.');
+});
+
+test('Local Agent system prompt lines are joined with real newlines, not a literal backslash-n', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../public/local-agent.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /\]\.join\('\\\\n'\)/);
+  assert.match(source, /\]\.join\('\\n'\);\s*\n\s*var result = await window\.NexusAgentCore\.run/);
+});

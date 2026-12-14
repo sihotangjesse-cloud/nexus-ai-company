@@ -1,6 +1,15 @@
-# Panduan NEXUS PERSONAL 1.17.0
+# Panduan NEXUS PERSONAL 1.18.0
 
 NEXUS PERSONAL adalah ruang kerja satu pemilik dengan asisten GGUF lokal opsional, Browser Project Workspace di IndexedDB, dan File Workspace lokal melalui jembatan Python loopback. Browser Workspace berjalan dari PWA tanpa Termux. Tidak ada AI API cloud, API key, transaksi, kredit, langganan, atau server AI.
+
+## Sena Team Leader lokal v1.18.0
+
+1. Buka **Asisten AI** dan muat model GGUF.
+2. Buka **Koordinasi**, tulis brief (misalnya "riset pasar dan tulis caption toko kopi"), lalu tekan **Jalankan Sena (model lokal)**.
+3. Sena memilih spesialis, membagi tugas, memeriksa hasil, dan menulis laporan akhir. Kemajuan tampil di layar; di ponsel prosesnya bisa memakan beberapa menit.
+4. Periksa setiap hasil di menu **Tugas**. Hasil spesialis menunggu pemeriksaanmu.
+
+Semua peran dijalankan bergantian oleh satu model lokal (simulasi peran). Laporan yang disusun otomatis tanpa model diberi label. Agent kini juga memberi peringatan jika jawaban akhirnya mengaku melakukan tindakan yang tidak punya alat, seperti commit, push, atau menjalankan tes.
 
 ## Browser Web Research v1.15.0
 

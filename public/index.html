@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081126">
+<meta name="theme-color" content="#141414">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/nexus-icon.svg" type="image/svg+xml">
 <title>NEXUS PERSONAL</title>
@@ -67,8 +67,6 @@ a.card{color:inherit;text-decoration:none;display:block}a.card:hover{border-colo
 pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.5 ui-monospace,Menlo,monospace}
 .stat-card{position:relative;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:112px}.stat-card .stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--ac-soft);color:var(--ac);border:1px solid rgba(101,199,255,.16);flex:none}.stat-card .stat-icon svg{width:20px;height:20px}.stat-card .mu{margin-top:7px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom,0px));background:#16264b;border:1px solid var(--ac);padding:9px 14px;border-radius:12px;display:none;z-index:9;box-shadow:var(--shadow)}
-@media(max-width:800px){.app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:8;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(37px,auto));gap:3px;overflow:visible;padding:6px 7px calc(7px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln-strong);background:rgba(6,13,29,.96);box-shadow:0 -10px 30px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}nav .nav-brand{display:none}nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;white-space:normal;text-align:center;min-height:37px;padding:3px 2px;margin:0;border-radius:9px;font-size:10px;line-height:1.2;font-weight:600}nav a .nav-icon,nav a .nav-icon svg{width:17px;height:17px}main{padding:14px 14px calc(154px + env(safe-area-inset-bottom,0px))}.topbar{gap:8px;padding-bottom:14px;margin-bottom:18px}.topbar-brand{gap:8px}.topbar-brand .brand-mark{width:33px;height:33px}.topbar-brand strong{font-size:11px}.topbar-brand small{font-size:9px}.status-pill{max-width:55%;padding:7px 9px;font-size:9px;gap:7px}.status-pill small{display:none}.status-indicator{width:7px;height:7px}.cd{min-height:54px;padding:4px;font-size:10px}}
-@media(max-width:380px){nav a{font-size:9px}.topbar-brand strong{font-size:10px}.status-pill{font-size:8px;padding:6px 7px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{min-height:100px;padding:12px}.stat-card .stat-icon{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .task-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
@@ -128,14 +126,81 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.5 ui-monosp
 .web-research-result h2{overflow-wrap:anywhere}.web-research-result a,.web-research-reader a,.web-research-result a:visited,.web-research-reader a:visited{color:var(--ac);overflow-wrap:anywhere}.web-research-content{max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.16);border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:12px}
 @media(max-width:850px){.browser-workspace-grid{grid-template-columns:1fr}.browser-preview{height:460px}}
 
+/* v1.18 tema: gelap netral, kartu dan kontrol membulat, menu samping, navigasi bawah 4 tab */
+:root{--bg:#141414;--surface:#1b1b1b;--surface-strong:#232323;--surface-raised:#2b2b2b;--gl:rgba(255,255,255,.05);--ln:#2a2a2a;--ln-strong:#3a3a3a;--tx:#f2f2ef;--mu:#9a9a96;--ac:#86b6ff;--ac-soft:rgba(134,182,255,.14);--ok:#76d6a3;--ok-soft:rgba(118,214,163,.12);--wn:#e9c46a;--wn-soft:rgba(233,196,106,.1);--er:#ff8a93;--shadow:none}
+body{background:var(--bg);font-size:16px;letter-spacing:0}
+h1{font-size:clamp(26px,6.4vw,32px);line-height:1.18;letter-spacing:-.02em;font-weight:650}h2{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.sub{font-size:15px}
+nav{background:#171717;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-brand{border-bottom:1px solid var(--ln)}
+.brand-mark{background:var(--surface-raised);border:1px solid var(--ln-strong);border-radius:50%;color:var(--tx)}
+.nav-brand strong{letter-spacing:.04em}.nav-brand small{letter-spacing:.02em}
+nav a{border-radius:999px;font-size:14px}nav a:hover{background:var(--surface-strong)}
+nav a.on{background:var(--surface-raised);color:var(--tx);border-color:transparent}
+.c{background:var(--surface);border:1px solid var(--ln);border-radius:24px;padding:18px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.c:hover{border-color:var(--ln-strong)}a.card:hover,.project-card:hover{border-color:var(--ln-strong);transform:none;box-shadow:none}
+.stat-card .stat-icon{background:var(--surface-raised);border-color:var(--ln-strong);color:var(--tx);border-radius:50%}
+.chip{background:var(--surface-strong);border-color:var(--ln-strong)}
+button,input,select,textarea{background:var(--surface-strong);border:1px solid var(--ln-strong);border-radius:16px;padding:11px 14px}
+button{background:var(--tx);color:#141414;border:0;border-radius:999px;padding:11px 20px;font-weight:600;white-space:nowrap}
+button:hover{background:#fff;border-color:transparent}
+button.sec{background:var(--surface-raised);color:var(--tx);border:0}button.sec:hover{background:#353535}
+button.on{background:var(--ac);color:#101826}
+select option{background:#1b1b1b}
+:focus-visible{outline-color:var(--ac)}
+code{background:#1b2636;color:#8fbfff;border:1px solid #2a3b52;border-radius:8px;padding:1px 6px;font:.9em ui-monospace,Menlo,monospace}
+pre code{background:none;border:0;padding:0;color:inherit}
+.demo{background:var(--surface);border:1px solid var(--ln);color:var(--mu);border-radius:20px;padding:12px 16px;font-size:13px}
+.m{background:transparent;border:0;border-radius:0;padding:6px 2px;max-width:100%}
+.m.me{background:var(--surface-raised);border-radius:22px;padding:11px 17px;max-width:88%}
+.m small{font-size:12px}
+details.demo summary{cursor:pointer;font-weight:600;color:var(--tx)}details.demo p{margin:8px 0 0}
+form[data-f="chat"]{background:var(--surface-strong);border:1px solid var(--ln-strong);border-radius:28px;padding:14px 12px 10px 18px;gap:6px;flex-wrap:wrap!important}
+form[data-f="chat"]:focus-within{border-color:var(--ac)}
+form[data-f="chat"] input{background:transparent;border:0;padding:4px 0 8px;min-width:0;flex:1 1 100%}
+form[data-f="chat"] input:focus-visible{outline:none}
+form[data-f="chat"] button{flex:none;margin-left:auto;font-size:14px;padding:10px 18px}
+.task-result{border-radius:16px;background:var(--surface-strong)}
+.cd{border-radius:14px}.bar i{background:var(--ac)}
+.icon-btn{width:44px;height:44px;padding:0;border-radius:50%;display:none;place-items:center;background:var(--surface-strong);color:var(--tx);border:1px solid var(--ln)}
+.icon-btn:hover{background:var(--surface-raised)}.icon-btn svg{width:20px;height:20px}
+.topbar{border-bottom:0;padding:0 0 14px;margin-bottom:12px}
+.topbar-brand strong{font-size:18px;letter-spacing:0;font-weight:650}.topbar-brand small{letter-spacing:.01em}
+.status-pill{background:var(--surface-strong);border-color:var(--ln-strong)}
+.tabbar,#scrim{display:none}
+@media(max-width:800px){
+:root{padding-top:0;padding-bottom:0}
+.app{display:block}
+main{padding:0 16px calc(104px + env(safe-area-inset-bottom,0px))}
+.topbar{position:sticky;top:0;z-index:7;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg);gap:12px}
+.icon-btn[data-a="nav-toggle"]{display:grid}
+.topbar-brand{flex:1;min-width:0}.topbar-brand strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.topbar-brand small{display:none}
+.status-pill{width:44px;height:44px;padding:0;justify-content:center;max-width:none;flex:none}
+.status-pill>span:not(.status-indicator),.status-pill small{display:none}
+nav#nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(86vw,340px);height:100%;display:flex;flex-direction:column;gap:4px;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;border:0;border-radius:0 28px 28px 0;background:#181818;z-index:30;box-shadow:none;transform:translateX(-104%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+body.nav-open nav#nav{transform:none;visibility:visible;transition:transform .24s ease}
+nav#nav a{flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:10px 16px;font-size:15px;text-align:left;white-space:normal}
+body.nav-open{overflow:hidden}
+#scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:20}
+body.nav-open #scrim{opacity:1;pointer-events:auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.tabbar a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;color:var(--mu);text-decoration:none;font-size:15px;font-weight:600}
+.tabbar a .nav-icon,.tabbar a .nav-icon svg{width:24px;height:24px}
+.tabbar a.on{flex:2.2;background:var(--surface-raised);color:var(--tx)}
+.tabbar a:not(.on) .tab-label{display:none}
+.cd{min-height:54px;padding:4px;font-size:10px}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{min-height:100px;padding:12px}.stat-card .stat-icon{width:34px;height:34px}}
 </style></head><body>
-<div class="app"><nav id="nav" aria-label="Navigasi utama"></nav><main id="main"></main></div><div id="toast"></div>
+<div class="app"><nav id="nav" aria-label="Navigasi utama"></nav><main id="main"></main></div><div id="tabbar" class="tabbar" role="navigation" aria-label="Pintasan utama"></div><div id="scrim" data-a="nav-close" aria-hidden="true"></div><div id="toast"></div>
 <script src="local-workspace.js"></script>
 <script src="github-reader.js"></script>
 <script src="project-intelligence.js"></script>
 <script src="browser-workspace.js"></script>
 <script src="web-research.js"></script>
 <script src="agent-core.js"></script>
+<script src="sena-local.js"></script>
 <script src="local-agent.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -240,7 +305,7 @@ function parseBackupText(text){
 }
 function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){raw=null}S=normalizeState(raw)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Penyimpanan lokal penuh atau tidak tersedia. Data baru mungkin tidak tersimpan.')}}
-function createBackupPayload(){return {format:BACKUP_FORMAT,version:BACKUP_VERSION,appVersion:'1.17.0',exportedAt:new Date().toISOString(),data:normalizeState(S)}}
+function createBackupPayload(){return {format:BACKUP_FORMAT,version:BACKUP_VERSION,appVersion:'1.18.0',exportedAt:new Date().toISOString(),data:normalizeState(S)}}
 function downloadBackup(){
  const payload=createBackupPayload();
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -430,6 +495,7 @@ const fd=t=>new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'sh
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const av=e=>`<div class="av" style="background:${e.c}">${e.n[0]}</div>`;
 const ICONS={
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
  ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/>',
  notes:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  dashboard:'<rect x="3" y="3" width="8" height="8" rx="1.7"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/>',
@@ -640,6 +706,12 @@ async function logout(){try{await api('/api/logout',{})}catch(e){}AUTH.authentic
 function loginView(){return `<header class="topbar"><div class="topbar-brand"><span class="brand-mark">${svgIcon('sparkles')}</span><div><strong>NEXUS PERSONAL</strong><small>AKSES BACKEND OPSIONAL</small></div></div></header><section class="c" style="max-width:440px;margin:8vh auto"><h1>Masuk ke NEXUS</h1><p class="sub">Masukkan kata sandi akses untuk menggunakan ruang kerja perusahaan.</p><form data-f="login"><label for="nexus-password">Kata sandi akses</label><input id="nexus-password" name="password" type="password" autocomplete="current-password" minlength="12" required><div class="err" role="alert">${esc(AUTH.error)}</div><button type="submit">Masuk</button></form><p class="mu" style="margin-top:12px">Akses dikelola melalui konfigurasi server. Jangan bagikan kata sandi.</p></section>`}
 function markAIVerified(model){AI_STATUS={...AI_STATUS,checked:true,keyConfigured:true,verified:true,model:model||AI_STATUS.model,message:'Permintaan AI berhasil dijalankan.'};}
 function markAIFailed(error){AI_STATUS={...AI_STATUS,checked:true,verified:false,message:error?.message||'Permintaan AI gagal.'};}
+function pageTitle(){const h=(location.hash||'#dashboard').slice(1);const key=h.startsWith('k-')?'karyawan':h.startsWith('p-')?'proyek':h;const row=nav.find(n=>n[0]===key);return row?row[1]:'NEXUS PERSONAL'}
+function navOpen(){return typeof document!=='undefined'&&!!document.body&&!!document.body.classList&&document.body.classList.contains('nav-open')}
+function setNav(open){if(typeof document==='undefined'||!document.body||!document.body.classList)return;document.body.classList.toggle('nav-open',!!open);const t=document.querySelector&&document.querySelector('[data-a="nav-toggle"]');if(t)t.setAttribute('aria-expanded',open?'true':'false')}
+const TABS=[['dashboard','Beranda','dashboard'],['asisten','Asisten','ai'],['chat','Koordinasi','chat'],['tugas','Tugas','tasks']];
+function renderTabbarClear(){const el=$('#tabbar');if(el)el.innerHTML=''}
+function renderTabbar(active){const el=$('#tabbar');if(!el)return;el.innerHTML=TABS.map(t=>`<a href="#${t[0]}" aria-label="${t[1]}" class="${t[0]===active?'on':''}" ${t[0]===active?'aria-current="page"':''}><span class="nav-icon">${svgIcon(t[2])}</span><span class="tab-label">${t[1]}</span></a>`).join('')}
 function topHeader(){
 let state,title,detail;
 if(PERSONAL_OFFLINE_MODE){state='is-neutral';title='MODE PRIBADI · TANPA API';detail='Data lokal · AI generatif lokal';}
@@ -647,7 +719,7 @@ else if(AI_STATUS.verified){state='is-ok';title='KONEKSI AI TERUJI';detail='Mode
 else if(AI_STATUS.keyConfigured){state='is-warn';title='API KEY TERPASANG · SIAP DIUJI';detail='Koneksi belum diverifikasi';}
 else if(AI_STATUS.checked){state='is-neutral';title='MODE SETUP';detail=AI_STATUS.message||'Backend atau konfigurasi AI belum tersedia';}
 else{state='is-loading';title='MEMERIKSA SERVER';detail='Menghubungkan ke backend';}
-return `<header class="topbar"><div class="topbar-brand"><span class="brand-mark">${svgIcon('sparkles')}</span><div><strong>NEXUS PERSONAL</strong><small>PERSONAL WORKSPACE · v1.17.0</small></div></div><div class="row"><div class="status-pill ${state}" role="status" aria-live="polite"><span class="status-indicator"></span><span>${title}</span><small>${esc(detail)}</small></div>${AUTH.required&&AUTH.authenticated?'<button type="button" class="sec sm" data-a="logout">Keluar</button>':''}</div></header>`;
+return `<header class="topbar"><button type="button" class="icon-btn" data-a="nav-toggle" aria-label="Buka menu" aria-controls="nav" aria-expanded="${navOpen()?'true':'false'}">${svgIcon('menu')}</button><div class="topbar-brand"><div><strong>${esc(pageTitle())}</strong><small>PERSONAL WORKSPACE · v1.18.0</small></div></div><div class="row"><div class="status-pill ${state}" role="status" aria-live="polite" aria-label="${esc(title+'. '+detail)}"><span class="status-indicator"></span><span>${title}</span><small>${esc(detail)}</small></div>${AUTH.required&&AUTH.authenticated?'<button type="button" class="sec sm" data-a="logout">Keluar</button>':''}</div></header>`;
 }
 function push(key,f,t,demo){(S.chats[key]=S.chats[key]||[]).push({f,t,at:Date.now(),demo:!!demo})}
 function buildHistory(key,message=''){
@@ -662,10 +734,10 @@ const payloadSize=()=>new TextEncoder().encode(JSON.stringify({message,history})
 while(history.length&&payloadSize()>12000)history.shift();
 return history;
 }
-async function delegate(b,history=[]){push('company','ceo',b);save();render();
+async function delegate(b,history=[],transport=api){push('company','ceo',b);save();render();
 try{
- const result=await api('/api/company',{message:b,history});
- markAIVerified(result.model);
+ const result=await transport('/api/company',{message:b,history});
+ if(transport===api)markAIVerified(result.model);
  const due=''; // CEO sets a real deadline instead of receiving an invented date.
  push('company','sena',result.summary||'Rencana kerja selesai.');
  const assignments=Array.isArray(result.assignments)?result.assignments:[];
@@ -676,7 +748,7 @@ try{
   seen.add(e.id);
   if(a.success===true&&typeof a.response==='string'&&a.response.trim()){
    const brief=String(a.taskBrief||a.taskTitle||b).slice(0,2000);
-   const task=addTask(a.taskTitle||e.r+': '+b.slice(0,60),e.id,'Sedang',due,ST[2],'Hasil AI tersimpan dan menunggu pemeriksaan CEO');
+   const task=addTask(a.taskTitle||e.r+': '+b.slice(0,60),e.id,'Sedang',due,ST[2],result.simulated===true?'Hasil model lokal (simulasi peran) menunggu pemeriksaan CEO':'Hasil AI tersimpan dan menunggu pemeriksaan CEO');
    task.brief=brief;
    task.result=a.response.slice(0,12000);
    task.reviewed=false;
@@ -694,7 +766,7 @@ try{
  else if(result.synthesisError){push('company','system','Sena belum dapat menyusun sintesis akhir: '+String(result.synthesisError).slice(0,300)+' Hasil spesialis tetap tersimpan pada daftar tugas.')}
  const completed=assignments.filter(a=>a?.success===true&&typeof a.response==='string'&&a.response.trim()).length;
  log('Sena membagi instruksi. Hasil berhasil: '+completed+' dari '+assignments.length+' spesialis. Hasil tersimpan pada daftar tugas untuk review CEO.');
-}catch(e){markAIFailed(e);push('company','system','Belum dapat memproses instruksi: '+e.message+' Pastikan backend dan konfigurasi API sudah aktif.');}
+}catch(e){markAIFailed(e);push('company','system','Belum dapat memproses instruksi: '+e.message+(transport===api?' Pastikan backend dan konfigurasi API sudah aktif.':' Pastikan model lokal masih dimuat dan memori perangkat cukup.'));}
 save();render()}
 async function talkToEmployee(key,b,history=[]){push(key,'ceo',b);save();render();try{const result=await api('/api/chat',{employeeId:key,message:b,history});markAIVerified(result.model);push(key,key,result.reply||'AI tidak mengembalikan jawaban.');log(S.ceo+' berbicara dengan '+em(key).n+'.');}catch(e){markAIFailed(e);push(key,'system','Belum dapat menerima jawaban AI: '+e.message+' Pastikan backend dan konfigurasi API sudah aktif.');}save();render()}
 let taskFilters={query:'',status:'',employee:'',priority:'',project:'',sort:'newest'};
@@ -718,8 +790,15 @@ function offlineAssistantReply(key,message){
  };
  return 'Template kerja offline · '+(em(key)?.n||'Tim Virtual')+'\n\n'+(replies[key]||replies.company)+'\n\nCatatan: ini template lokal, bukan balasan dari model AI.';
 }
-function chatBox(key,ph){const m=S.chats[key]||[];return `<div class="c"><div class="msgs" id="msgs">${m.length?m.map(x=>{const e=em(x.f);const who=x.f==='ceo'?esc(S.ceo):x.f==='system'?'NEXUS SYSTEM':e?e.n+' · '+e.r:'NEXUS';return `<div class="m ${x.f==='ceo'?'me':''}"><small>${who}${x.demo?'<span class="badge">DEMO</span>':''} · ${fd(x.at)}</small>${esc(x.t)}</div>`}).join(''):'<p class="mu">Belum ada percakapan. Tulis pesan pertama Anda.</p>'}${BUSY.has(key)?'<div class="m"><small>NEXUS SYSTEM</small>AI sedang menyusun jawaban. Proses dapat memerlukan waktu hingga beberapa saat.</div>':''}</div>
-<form data-f="chat" data-key="${key}" class="row" style="margin-top:10px;flex-wrap:nowrap"><input name="m" maxlength="3000" placeholder="${PERSONAL_OFFLINE_MODE?'Tulis brief atau permintaan kerja...':BUSY.has(key)?'AI sedang memproses...':ph}" aria-label="Pesan" autocomplete="off" ${BUSY.has(key)?'disabled':''}><button ${BUSY.has(key)?'disabled':''}>${PERSONAL_OFFLINE_MODE?'Buat kerangka offline':BUSY.has(key)?'Memproses...':'Kirim'}</button></form>${PERSONAL_OFFLINE_MODE?`<p class="demo" role="note">Template kerja dibuat secara lokal. Tidak ada AI eksternal, API, atau kredit yang digunakan.</p>`:''}<div class="err" id="err"></div></div>`}
+let SENA_PROGRESS='';
+function senaLocalReady(){return PERSONAL_OFFLINE_MODE&&!!LOCAL_AI.engine&&typeof window!=='undefined'&&!!window.NexusSenaLocal&&typeof window.NexusSenaLocal.run==='function'}
+async function localSenaTransport(_path,payload){
+ const message=String(payload&&payload.message||'');
+ const projectContext=window.NexusProjectIntelligence&&typeof window.NexusProjectIntelligence.buildContext==='function'?window.NexusProjectIntelligence.buildContext(message,S):'';
+ return window.NexusSenaLocal.run({engine:LOCAL_AI.engine,message,context:projectContext,onStatus:(text)=>{SENA_PROGRESS=String(text).slice(0,160);render()}});
+}
+function chatBox(key,ph){const m=S.chats[key]||[];return `<div class="c"><div class="msgs" id="msgs">${m.length?m.map(x=>{const e=em(x.f);const who=x.f==='ceo'?esc(S.ceo):x.f==='system'?'NEXUS SYSTEM':e?e.n+' · '+e.r:'NEXUS';return `<div class="m ${x.f==='ceo'?'me':''}"><small>${who}${x.demo?'<span class="badge">DEMO</span>':''} · ${fd(x.at)}</small>${esc(x.t)}</div>`}).join(''):'<p class="mu">Belum ada percakapan. Tulis pesan pertama Anda.</p>'}${BUSY.has(key)?'<div class="m"><small>NEXUS SYSTEM</small>AI sedang menyusun jawaban. Proses dapat memerlukan waktu hingga beberapa saat.'+(key==='company'&&SENA_PROGRESS?'<br>'+esc(SENA_PROGRESS):'')+'</div>':''}</div>
+<form data-f="chat" data-key="${key}" class="row" style="margin-top:10px;flex-wrap:nowrap"><input name="m" maxlength="3000" placeholder="${PERSONAL_OFFLINE_MODE?'Tulis brief atau permintaan kerja...':BUSY.has(key)?'AI sedang memproses...':ph}" aria-label="Pesan" autocomplete="off" ${BUSY.has(key)?'disabled':''}><button ${BUSY.has(key)?'disabled':''}>${PERSONAL_OFFLINE_MODE?(key==='company'&&senaLocalReady()?'Jalankan Sena (model lokal)':'Buat kerangka offline'):BUSY.has(key)?'Memproses...':'Kirim'}</button></form>${PERSONAL_OFFLINE_MODE?`<p class="demo" role="note">${key==='company'&&senaLocalReady()?'Sena memakai model lokal di perangkat ini. Semua peran dijalankan bergantian oleh satu model (simulasi peran), tanpa AI eksternal, API, atau kredit. Di ponsel prosesnya bisa memakan beberapa menit.':'Template kerja dibuat secara lokal. Tidak ada AI eksternal, API, atau kredit yang digunakan.'}</p>`:''}<div class="err" id="err"></div></div>`}
 function localAIChatMessagesView(){
  const entries=(S.chats.localai||[]).slice(-40);
  if(!entries.length)return '<div class="mu">Belum ada percakapan. Muat model lokal, lalu tulis pertanyaan pertamamu.</div>';
@@ -857,7 +936,7 @@ const V={
 karyawan(){return `<h1>Tim Virtual</h1><p class="sub">${PERSONAL_OFFLINE_MODE?'Pilih peran untuk memakai template kerja offline. Hasilnya adalah kerangka/checklist, bukan jawaban AI generatif.':'Pilih karyawan untuk berbicara langsung.'}</p><div class="g g3">${E.map(e=>{const s=status(e.id);return `<a class="c card" href="#k-${e.id}"><div class="row">${av(e)}<div><b>${e.n}</b><br><span class="mu">${e.r}</span></div></div><p class="mu">${e.d}</p><div class="row">${e.k.map(k=>`<span class="chip">${k}</span>`).join('')}</div><p class="mu"><span class="dot" style="background:${s[1]}"></span>${s[0]}</p></a>`}).join('')}</div>`},
 emp(id){const e=em(id),s=status(id),t=S.tasks.filter(x=>x.emp===id);return `<p><a href="#karyawan" class="mu">← Semua karyawan</a></p><div class="row">${av(e)}<div><h1>${e.n} · ${e.r}</h1><span class="mu"><span class="dot" style="background:${s[1]}"></span>${s[0]}</span></div></div><p>${e.d}</p>
 <div class="g g2"><div>${chatBox(id,'Tulis pesan untuk '+e.n)}</div><div class="c"><h2>Ringkasan peran</h2><p class="mu">${esc(e.d)}</p><h2>Riwayat pekerjaan</h2>${t.length?t.slice(0,8).map(x=>`<div class="t">${esc(x.t)}<br><span class="mu">${x.st} · ${x.pg}%</span></div>`).join(''):'<p class="mu">Belum ada tugas untuk '+e.n+'.</p>'}</div></div>`},
-chat(){return `<h1>Koordinasi Tim Offline</h1><p class="sub">Sena menyusun kerangka koordinasi secara lokal. Untuk membuat daftar tugas yang tersimpan dan dipantau, gunakan menu Proyek.</p>${chatBox('company','Tulis brief proyek atau pekerjaan')}`},
+chat(){return senaLocalReady()?`<h1>Koordinasi Tim</h1><p class="sub">Sena membagi instruksi ke spesialis memakai model lokal yang sedang dimuat. Hasilnya masuk ke daftar Tugas untuk kamu periksa.</p>${chatBox('company','Tulis brief proyek atau pekerjaan')}`:`<h1>Koordinasi Tim Offline</h1><p class="sub">Sena menyusun kerangka koordinasi secara lokal. Muat model GGUF di menu Asisten AI agar Sena dapat membagi tugas ke spesialis. Untuk proyek yang dipantau, gunakan menu Proyek.</p>${chatBox('company','Tulis brief proyek atau pekerjaan')}`},
 kantor(){const working=E.filter(e=>BUSY.has(e.id)||(e.id==='sena'&&BUSY.has('company'))||S.tasks.some(t=>t.emp===e.id&&t.st===ST[1])).length;return `<h1>Kantor Virtual</h1><p class="sub">Status di bawah berasal dari chat yang sedang diproses dan tugas yang benar-benar berstatus dikerjakan. ${working} dari ${E.length} karyawan sedang bekerja.</p><div class="g g4">${E.map(e=>{const s=status(e.id),t=S.tasks.find(x=>x.emp===e.id&&x.st===ST[1]),review=S.tasks.find(x=>x.emp===e.id&&x.st===ST[2]),queued=S.tasks.find(x=>x.emp===e.id&&x.st===ST[0]);const task=t||review||queued;return `<a class="c card desk" href="#k-${e.id}">${av(e)}<b>${e.n}</b><div class="mu">${e.r}</div><div class="mu"><span class="dot" style="background:${s[1]}"></span>${s[0]}</div><div class="mu">${t?'Dikerjakan: ':review?'Menunggu review: ':queued?'Belum dimulai: ':'Tidak ada tugas aktif'}${task?esc(task.t.slice(0,40)):''}</div></a>`}).join('')}</div>`},
 tugas(){return '<h1>Manajemen Tugas</h1><div class="g g2"><form data-f="task" class="c"><h2>Tugas baru</h2><label>Judul</label><input name="t" maxlength="120"><label>Penanggung jawab</label><select name="e">'+E.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.n)+' · '+esc(e.r)+'</option>').join('')+'</select><label>Proyek</label><select name="projectId">'+projectOptions('')+'</select><label>Prioritas</label><select name="p">'+PR.map((p,i)=>'<option '+(i===1?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select><label>Tenggat</label><input type="date" name="d"><div class="err" id="err"></div><button>Buat tugas</button></form><section class="c"><h2>Daftar tugas</h2>'+taskFilterControls()+'<div id="task-results" aria-live="polite">'+taskResultsView()+'</div></section></div>'},
 kalender(){const d=cal.d,its=x=>[...S.tasks.filter(t=>t.due===x).map(t=>({n:'Deadline: '+t.t,e:0})),...S.events.filter(v=>v.date===x).map(v=>({n:v.type+': '+v.title,e:v.id}))];
@@ -1016,12 +1095,13 @@ function restoreFormState(drafts,focus){const root=$('#main');if(!root||typeof r
 for(const d of drafts||[]){const field=find(d.formType,d.key,d.name);if(field)field.value=d.value}
 if(focus){const field=find(focus.formType,focus.key,focus.name);if(field&&typeof field.focus==='function'){field.focus();if(focus.start!==null&&typeof field.setSelectionRange==='function'){try{field.setSelectionRange(focus.start,focus.end)}catch(e){}}}}}
 function render(){const drafts=captureFormDrafts(),saved=captureFocusedField();
-if(AUTH.required&&!AUTH.authenticated&&!AUTH.checked){$('#nav').innerHTML='';$('#main').innerHTML='<div class="card" role="status" aria-live="polite"><p>Memeriksa sesi…</p></div>';return;}
-if(AUTH.required&&!AUTH.authenticated){$('#nav').innerHTML='';$('#main').innerHTML=loginView();restoreFormState(drafts,saved);return;}
+if(AUTH.required&&!AUTH.authenticated&&!AUTH.checked){$('#nav').innerHTML='';renderTabbarClear();$('#main').innerHTML='<div class="card" role="status" aria-live="polite"><p>Memeriksa sesi…</p></div>';return;}
+if(AUTH.required&&!AUTH.authenticated){$('#nav').innerHTML='';renderTabbarClear();$('#main').innerHTML=loginView();restoreFormState(drafts,saved);return;}
 const h=(location.hash||'#dashboard').slice(1);const projectRoute=h.startsWith('p-')?projectById(h.slice(2)):null;
 const v=h.startsWith('k-')&&em(h.slice(2))?'karyawan':projectRoute?'proyek':(V[h]?h:'dashboard');
-$('#nav').innerHTML='<div class="nav-brand"><span class="brand-mark">'+svgIcon('sparkles')+'</span><div><strong>NEXUS PERSONAL</strong><small>RUANG KERJA PRIBADI</small></div></div>'+nav.map(n=>`<a href="#${n[0]}" class="${n[0]===v?'on':''}" ${n[0]===v?'aria-current="page"':''}><span class="nav-icon">${svgIcon(n[2])}</span><span>${n[1]}</span></a>`).join('');
-$('#main').innerHTML=topHeader()+(PERSONAL_OFFLINE_MODE?`<div class="demo" role="note">${esc(PERSONAL_OFFLINE_NOTICE)}</div>`:'')+(h.startsWith('k-')&&em(h.slice(2))?V.emp(h.slice(2)):projectRoute?V.projectDetail(projectRoute.id):V[v]());
+$('#nav').innerHTML='<div class="nav-brand"><span class="brand-mark">'+svgIcon('sparkles')+'</span><div><strong>NEXUS PERSONAL</strong><small>RUANG KERJA PRIBADI · v1.18.0</small></div></div>'+nav.map(n=>`<a href="#${n[0]}" class="${n[0]===v?'on':''}" ${n[0]===v?'aria-current="page"':''}><span class="nav-icon">${svgIcon(n[2])}</span><span>${n[1]}</span></a>`).join('');
+renderTabbar(v);
+$('#main').innerHTML=topHeader()+(PERSONAL_OFFLINE_MODE?`<details class="demo" role="note"><summary>Catatan privasi dan batas fitur</summary><p>${esc(PERSONAL_OFFLINE_NOTICE)}</p></details>`:'')+(h.startsWith('k-')&&em(h.slice(2))?V.emp(h.slice(2)):projectRoute?V.projectDetail(projectRoute.id):V[v]());
 restoreFormState(drafts,saved);
 const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
 async function reviseTask(id,note){
@@ -1052,7 +1132,7 @@ async function reviseTask(id,note){
 function err(t){const e=$('#err');if(e)e.textContent=t}
 document.addEventListener('submit',async ev=>{const f=ev.target;const k=f.dataset.f;if(!k)return;ev.preventDefault();const d=new FormData(f);
 if(k==='local-ai-chat'){await submitLocalAI(f);return}
-if(k==='local-agent-task'){if(!window.NexusAgent||typeof window.NexusAgent.run!=='function'){toast('Modul Agent belum dimuat.');return}await window.NexusAgent.run(f,LOCAL_AI.engine);return}
+if(k==='local-agent-task'){if(!window.NexusAgent||typeof window.NexusAgent.run!=='function'){toast('Modul Agent belum dimuat.');return}if(LOCAL_AI.busy){toast('Model lokal sedang dipakai. Tunggu sampai selesai.');return}LOCAL_AI.busy=true;try{await window.NexusAgent.run(f,LOCAL_AI.engine)}finally{LOCAL_AI.busy=false;render()}return}
 if(k==='note'){
  const title=String(d.get('title')||'').trim(),body=String(d.get('body')||'').trim(),category=String(d.get('category')||'Catatan');
  if(title.length<2||title.length>120){toast('Judul catatan harus berisi 2–120 karakter.');return}
@@ -1136,11 +1216,13 @@ if(k==='edit-task'){
  return;
 }
 if(k==='revise'){const note=(d.get('note')||'').trim();if(note.length<2){toast('Tulis catatan revisi minimal 2 karakter.');return}const field=f.elements?.namedItem?.('note');if(field)field.value='';await reviseTask(f.dataset.key,note);return}
-if(k==='chat'){const b=(d.get('m')||'').trim();if(b.length<2)return err('Tulis pesan minimal 2 karakter.');const key=f.dataset.key;if(BUSY.has(key))return;const field=f.elements?.namedItem?.('m');if(field)field.value='';if(PERSONAL_OFFLINE_MODE){push(key,'ceo',b);push(key,key==='company'?'sena':key,offlineAssistantReply(key,b));log('Template kerja offline digunakan oleh '+(key==='company'?'tim virtual':employeeName(key))+'.');save();render();return}const history=buildHistory(key,b);BUSY.add(key);render();try{if(key==='company')await delegate(b,history);else await talkToEmployee(key,b,history)}finally{BUSY.delete(key);save();render()}}
+if(k==='chat'){const b=(d.get('m')||'').trim();if(b.length<2)return err('Tulis pesan minimal 2 karakter.');const key=f.dataset.key;if(BUSY.has(key))return;const field=f.elements?.namedItem?.('m');if(field)field.value='';if(PERSONAL_OFFLINE_MODE){if(key==='company'&&senaLocalReady()){if(LOCAL_AI.busy){toast('Model lokal sedang dipakai. Tunggu sampai selesai.');return}BUSY.add(key);LOCAL_AI.busy=true;render();try{await delegate(b,[],localSenaTransport)}finally{BUSY.delete(key);LOCAL_AI.busy=false;SENA_PROGRESS='';save();render()}return}push(key,'ceo',b);push(key,key==='company'?'sena':key,offlineAssistantReply(key,b));log('Template kerja offline digunakan oleh '+(key==='company'?'tim virtual':employeeName(key))+'.');save();render();return}const history=buildHistory(key,b);BUSY.add(key);render();try{if(key==='company')await delegate(b,history);else await talkToEmployee(key,b,history)}finally{BUSY.delete(key);save();render()}}
 else if(k==='task'){const t=(d.get('t')||'').trim(),due=d.get('d'),projectId=d.get('projectId')||'';if(t.length<3)return err('Judul tugas minimal 3 karakter.');if(projectId&&!projectById(projectId))return err('Pilih proyek yang tersedia.');addTask(t,d.get('e'),d.get('p'),due,ST[0],'Tugas dibuat',projectId);log('Tugas baru: '+t);f.reset();save();render();toast('Tugas dibuat')}
 else if(k==='ev'){const t=(d.get('t')||'').trim();if(t.length<2)return err('Judul agenda minimal 2 karakter.');if(!d.get('d'))return err('Pilih tanggal.');S.events.push({id:Date.now(),title:t,date:d.get('d'),type:d.get('y')});log('Agenda baru: '+t);f.reset();save();render()}
 else if(k==='ceo'){const n=(d.get('n')||'').trim();if(!n)return err('Nama tidak boleh kosong.');S.ceo=n;f.reset();save();render();toast('Profil disimpan')}});
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('#nav a'))setNav(false);const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(a==='nav-toggle'){setNav(!navOpen());return}
+if(a==='nav-close'){setNav(false);return}
 if(a==='logout'){void logout();return}
 if(a==='load-local-ai'){void loadLocalAIModel();return}
 if(a==='unload-local-ai'){void unloadLocalAIModel();return}
@@ -1179,6 +1261,6 @@ if(b.dataset.a==='st'){updateTaskStatus(k,b.value);k.h.push({at:Date.now(),t:'St
 else{updateTaskProgress(k,b.value);k.h.push({at:Date.now(),t:'Progres '+k.pg+'% · Status '+k.st});log('Progres tugas “'+k.t.slice(0,40)+'” menjadi '+k.pg+'%')}save();render()});
 window.NexusLocalAI={getEngine:()=>LOCAL_AI.engine};
 if(window.NexusProjectIntelligence&&typeof window.NexusProjectIntelligence.setStateProvider==='function')window.NexusProjectIntelligence.setStateProvider(()=>S);
-addEventListener('hashchange',render);addEventListener('nexus-web-research-updated',()=>{if((location.hash||'#dashboard')==='#web-research')render()});addEventListener('nexus-workspace-updated',()=>{if((location.hash||'#dashboard')==='#workspace')render()});addEventListener('nexus-browser-workspace-updated',()=>{if((location.hash||'#dashboard')==='#browser-workspace')render()});addEventListener('nexus-github-updated',()=>{if((location.hash||'#dashboard')==='#github')render()});addEventListener('nexus-agent-updated',()=>{if((location.hash||'#dashboard')==='#asisten')render()});load();render();refreshAIStatus();
+addEventListener('hashchange',()=>{setNav(false);render()});addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false)});addEventListener('nexus-web-research-updated',()=>{if((location.hash||'#dashboard')==='#web-research')render()});addEventListener('nexus-workspace-updated',()=>{if((location.hash||'#dashboard')==='#workspace')render()});addEventListener('nexus-browser-workspace-updated',()=>{if((location.hash||'#dashboard')==='#browser-workspace')render()});addEventListener('nexus-github-updated',()=>{if((location.hash||'#dashboard')==='#github')render()});addEventListener('nexus-agent-updated',()=>{if((location.hash||'#dashboard')==='#asisten')render()});load();render();refreshAIStatus();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});});}
 </script></body></html>
