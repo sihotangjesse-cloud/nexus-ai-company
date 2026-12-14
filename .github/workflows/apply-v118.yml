@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           test "$(find .nexus-v118-parts -maxdepth 1 -name 'part-*.txt' | wc -l)" -eq 8
           cat .nexus-v118-parts/part-*.txt | base64 --decode > /tmp/nexus-v1.18.0.patch.gz
-          printf '%s  %s\n' '8643329060d1dae28a281738a1345966a90cb35e' '/tmp/nexus-v1.18.0.patch.gz' | sha1sum --check -
+          printf '%s  %s\n' '36d8b6baee5b8c7b7281defa06b79071e83b0b98' '/tmp/nexus-v1.18.0.patch.gz' | sha1sum --check -
           gzip -dc /tmp/nexus-v1.18.0.patch.gz > /tmp/nexus-v1.18.0.patch
 
       - name: Apply the two reviewed patch commits
