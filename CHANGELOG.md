@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.18.0 — Local Sena Team Leader
+
+- Add `public/sena-local.js`: when a GGUF model is loaded, Sena plans the work, delegates to up to three specialists (Nara, Juno, Kata, Arka, Jejak, Garis, Rupa), checks each result (empty or too-short output is retried once), and writes the final report for the CEO. If the model cannot write the report, a clearly labelled automatic report is used instead.
+- Use a rule-based planner on purpose: a small local model rarely returns valid planning JSON and every extra call costs minutes on a phone CPU. Specialist prompts and the synthesis prompt format are guarded by parity tests against `server.js` and `workflow.js`.
+- Disclose that Sena and all specialists are roles played in turn by one local model, in the plan summary and on each saved review task.
+- Wire the local team into the Koordinasi page through a `transport` parameter on `delegate()`; the backend path, offline templates, and `api()` guard are unchanged. Local runs and Agent runs now share one busy guard for the loaded model.
+- Agent: keep the newest tool results when the context budget is exceeded (the old slice dropped them), flag final answers that claim commit, push, merge, deploy, deletion, code execution, or saved files that no Agent tool can perform, return a `verification` summary, and join the Agent system prompt with real newlines.
+- UI: neutral dark theme, rounded cards and pill controls, drawer menu for all routes, four-tab bottom navigation, collapsible privacy notice, and a card-style chat composer.
+- Bump the service worker cache to v1.18.0 and precache the new script so installed PWAs receive the update.
+- Add tests for the Agent changes, local Sena (routing, retries, failures, fallback, prompt budget, parity), and the delegate/UI wiring.
+
 ## 1.17.0 — Atomic Workspace Approvals
 
 - Move file proposal approval checks into the same IndexedDB read/write transaction that updates files, project metadata, and proposal status.
