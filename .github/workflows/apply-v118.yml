@@ -1,0 +1,74 @@
+name: Import NEXUS PERSONAL v1.18.0 patch
+
+on:
+  push:
+    branches:
+      - feature/v1.18.0-local-sena-team-leader
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexus-v118-patch-import
+  cancel-in-progress: false
+
+jobs:
+  import-test-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout temporary import commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reassemble and verify uploaded patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find .nexus-v118-parts -maxdepth 1 -name 'part-*.txt' | wc -l)" -eq 8
+          cat .nexus-v118-parts/part-*.txt | base64 --decode > /tmp/nexus-v1.18.0.patch.gz
+          printf '%s  %s\n' '8643329060d1dae28a281738a1345966a90cb35e' '/tmp/nexus-v1.18.0.patch.gz' | sha1sum --check -
+          gzip -dc /tmp/nexus-v1.18.0.patch.gz > /tmp/nexus-v1.18.0.patch
+
+      - name: Apply the two reviewed patch commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          git am --3way /tmp/nexus-v1.18.0.patch
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify backend dependencies
+        run: node -e "for (const p of ['express','helmet','express-rate-limit','dotenv']) require.resolve(p)"
+
+      - name: Run syntax and frontend checks
+        run: npm run check
+
+      - name: Run complete Node.js test suite
+        env:
+          CI: "true"
+        run: npm test
+
+      - name: Run Python workspace tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Verify patch diff
+        run: git diff --check HEAD~2..HEAD
+
+      - name: Remove temporary importer and push clean release branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .nexus-v118-parts
+          rm -f .github/workflows/apply-v118.yml
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: remove temporary v1.18.0 patch importer'
+          git push origin HEAD:feature/v1.18.0-local-sena-team-leader
